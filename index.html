@@ -345,6 +345,12 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .ft .fwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,96px);max-width:1600px;margin:0 auto;align-items:center}
 .ft .fL .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(40px,7vh,72px)}
 .ft .fR{display:flex;flex-direction:column;align-items:center;gap:18px;perspective:1200px}
+.ft .ph3m{display:none;position:relative;width:clamp(240px,min(24vw,38svh),360px);aspect-ratio:3/5;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+@media(max-width:900px){.ft .ph3m{width:min(72vw,340px)}}.ft .ph3m.on{display:block}.ft .ph3m.drag{cursor:grabbing}.ft .ph3m.drag .lt a{pointer-events:none}
+.ft .ph3m>canvas,.ft .ph3m>.ph3css{position:absolute!important;inset:0}.ft .ph3css,.ft .ph3css *{pointer-events:none!important}.ft .ph3m.hov{cursor:pointer}.ft .ph3m .lt li a.hov{transform:scale(1.02);box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+.ft .ph3m .scr3{position:relative;overflow:hidden;border-radius:42px;background:#eceef1}
+.ft .ph3m .scr3 .lt{height:100%;border-radius:0;padding-top:70px}
+.ft .ph3m .isl3{position:absolute;z-index:2;left:50%;top:14px;width:96px;height:28px;margin-left:-48px;border-radius:99px;background:#000}
 .ft .ph3d{--pw:clamp(200px,min(19vw,31svh),290px);--th:13px;width:var(--pw);aspect-ratio:9/19;perspective:1400px;animation:phF 6s ease-in-out infinite}
 .ft .phB{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-20deg));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ft .phB.drag{cursor:grabbing}
@@ -409,6 +415,7 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
       </div>
     </div>
     <div class="fR">
+      <div class="ph3m" id="ph3m" role="group" aria-label="iPhone 3D 模型：Jerry Liu 的連結頁（可拖曳旋轉）"></div>
       <div class="ph3d"><div class="phB" id="phB" aria-label="Jerry Liu 的連結頁（可拖曳旋轉）">
         <i class="pl" style="--k:0"></i><i class="pl" style="--k:1"></i><i class="pl" style="--k:2"></i><i class="pl" style="--k:3"></i><i class="pl" style="--k:4"></i><i class="pl" style="--k:5"></i><i class="pl" style="--k:6"></i><i class="pl" style="--k:7"></i><i class="pl" style="--k:8"></i><i class="pl" style="--k:9"></i><i class="pl" style="--k:10"></i><i class="pl" style="--k:11"></i><i class="pl" style="--k:12"></i><i class="pl" style="--k:13"></i>
         <div class="phK" aria-hidden="true"><div class="cam"><i></i><i></i><i></i><b></b></div><span class="mk">Jerry L.</span></div>
@@ -914,6 +921,71 @@ document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,be
    const sw=ev=>{ev.preventDefault();ev.stopPropagation()};ph.addEventListener('click',sw,{capture:true,once:true});setTimeout(()=>{drag=false;ph.removeEventListener('click',sw,{capture:true})},0)}};
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  ph.addEventListener('dragstart',e=>e.preventDefault());set()})();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js"}}</script>
+<script type="module">
+// Footer: real iPhone 3D model (GLB) with the link page placed on its screen; drag to rotate, links stay clickable.
+import * as THREE from 'three';
+import {GLTFLoader} from './vendor/three/examples/jsm/loaders/GLTFLoader.js';
+import {CSS3DRenderer,CSS3DObject} from './vendor/three/examples/jsm/renderers/CSS3DRenderer.js';
+import {RoomEnvironment} from './vendor/three/examples/jsm/environments/RoomEnvironment.js';
+const box=document.getElementById('ph3m'),lt=document.querySelector('.ft .ph3d .lt'),fb=document.querySelector('.ft .ph3d');
+const gl=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+if(box&&lt&&gl){
+  let started=false;const io=new IntersectionObserver(es=>{if(!started&&es.some(e=>e.isIntersecting)){started=true;io.disconnect();init()}},{rootMargin:'900px 0px'});io.observe(document.getElementById('contact'));
+}
+function init(){
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const css=new CSS3DRenderer();css.domElement.className='ph3css';
+  const scene=new THREE.Scene(),cssScene=new THREE.Scene(),pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+  const key=new THREE.DirectionalLight(0xffffff,1.2);key.position.set(300,400,500);scene.add(key);
+  const cam=new THREE.PerspectiveCamera(28,1,1,5000);
+  const rig=new THREE.Group(),cssRig=new THREE.Group();rig.rotation.order=cssRig.rotation.order='XYZ';scene.add(rig);cssScene.add(cssRig);
+  new GLTFLoader().load('models/iphone.glb',g=>{
+    const m=g.scene;m.scale.setScalar(1000);m.updateMatrixWorld(true);
+    const bb=new THREE.Box3().setFromObject(m),c=bb.getCenter(new THREE.Vector3()),size=bb.getSize(new THREE.Vector3());m.position.sub(c);rig.add(m);m.updateMatrixWorld(true);
+    let scr=null;m.traverse(o=>{if(o.isMesh&&/Screen/i.test(o.material&&o.material.name))scr=o});
+    if(!scr)return;
+    const sb=new THREE.Box3().setFromObject(scr),sc=sb.getCenter(new THREE.Vector3()),ss=sb.getSize(new THREE.Vector3());
+    scr.material=new THREE.MeshBasicMaterial({color:0x000000});
+    const PX=300,el=document.createElement('div');el.className='scr3';el.style.width=PX+'px';el.style.height=Math.round(PX*ss.y/ss.x)+'px';
+    const isl=document.createElement('i');isl.className='isl3';el.append(isl,lt);
+    const o=new CSS3DObject(el);o.scale.setScalar(ss.x/PX);o.position.set(sc.x,sc.y,sb.max.z+.25);cssRig.add(o);
+    // invisible plane matching the screen: used to find which link is under the pointer
+    const PH=Math.round(PX*ss.y/ss.x),hitP=new THREE.Mesh(new THREE.PlaneGeometry(ss.x,ss.y),new THREE.MeshBasicMaterial());hitP.position.copy(o.position);hitP.visible=false;rig.add(hitP);
+    const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),nrm=new THREE.Vector3(),tmp=new THREE.Vector3();
+    const linkAt=e=>{const r=box.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+      const h=ray.intersectObject(hitP,false)[0];if(!h||!h.uv)return null;const x=h.uv.x*PX,y=(1-h.uv.y)*PH;
+      for(const a of el.querySelectorAll('a')){let ox=0,oy=0,n=a;while(n&&n!==el){ox+=n.offsetLeft;oy+=n.offsetTop;n=n.offsetParent}oy-=lt.scrollTop;
+        if(x>=ox&&x<=ox+a.offsetWidth&&y>=oy&&y<=oy+a.offsetHeight)return a}return 'screen'};
+    let hovA=null;const setHov=a=>{if(hovA===a)return;if(hovA&&hovA.classList)hovA.classList.remove('hov');hovA=a;if(a&&a.classList)a.classList.add('hov');box.classList.toggle('hov',!!(a&&a.classList))};
+    box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;setHov(box.classList.contains('drag')?null:linkAt(e))});
+    box.addEventListener('pointerleave',()=>setHov(null));
+    box.addEventListener('click',e=>{const a=linkAt(e);if(a&&a.click)a.click()});
+    box.addEventListener('wheel',e=>{if(linkAt(e)&&lt.scrollHeight>lt.clientHeight+1){lt.scrollTop+=e.deltaY;e.preventDefault()}},{passive:false});
+    const faceCheck=()=>{nrm.set(0,0,1).applyQuaternion(rig.quaternion);tmp.copy(cam.position).sub(o.getWorldPosition(new THREE.Vector3()));el.style.visibility=nrm.dot(tmp)>0?'visible':'hidden'};
+    box.append(renderer.domElement,css.domElement);box.classList.add('on');fb.style.display='none';
+    const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h);css.setSize(w,h);cam.aspect=w/h;
+      const d=Math.max(size.y*1.06/2/Math.tan(cam.fov*Math.PI/360),size.x*1.6/2/Math.tan(cam.fov*Math.PI/360)/cam.aspect);cam.position.set(0,0,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix();draw()};
+    // drag to rotate (with a little inertia); a drag never counts as a click on a link
+    let rx=.12,ry=-.42,vx=0,vy=0,down=null,drag=false,last=0,run=false,t0=performance.now();
+    const apply=t=>{rig.rotation.set(rx,ry,0);cssRig.rotation.set(rx,ry,0);const f=Math.sin((t-t0)/1000*1.05)*3;rig.position.y=cssRig.position.y=f};
+    function draw(t=performance.now()){apply(t);rig.updateMatrixWorld();faceCheck();renderer.render(scene,cam);css.render(cssScene,cam)}
+    let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!run)loop()}).observe(box);
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function loop(){run=true;requestAnimationFrame(function f(t){if(!down&&(Math.abs(vx)+Math.abs(vy)>.0004)){vx*=.94;vy*=.94;ry+=vx;rx=Math.max(-1,Math.min(1,rx+vy))}draw(reduce?t0:t);if(vis)requestAnimationFrame(f);else run=false})}
+    new ResizeObserver(fit).observe(box);fit();loop();
+    box.addEventListener('pointerdown',e=>{if(e.button!==0)return;down={x:e.clientX,y:e.clientY,id:e.pointerId,t:e.pointerType};drag=false;vx=vy=0;last=performance.now()});
+    addEventListener('pointermove',e=>{if(!down||e.pointerId!==down.id)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;
+      if(!drag){if(Math.hypot(dx,dy)<6)return;if(down.t==='touch'&&Math.abs(dy)>Math.abs(dx)){down=null;return}drag=true;box.classList.add('drag');try{box.setPointerCapture(e.pointerId)}catch(_){}}
+      e.preventDefault();const k=.008;vx=dx*k;vy=down.t==='touch'?0:dy*k;ry+=vx;rx=Math.max(-1,Math.min(1,rx+vy));down.x=e.clientX;down.y=e.clientY;last=performance.now()},{passive:false});
+    const up=e=>{if(!down||e.pointerId!==down.id)return;down=null;if(drag){box.classList.remove('drag');if(performance.now()-last>80)vx=vy=0;
+      const sw=ev=>{ev.preventDefault();ev.stopPropagation()};box.addEventListener('click',sw,{capture:true,once:true});setTimeout(()=>{drag=false;box.removeEventListener('click',sw,{capture:true})},0)}};
+    addEventListener('pointerup',up);addEventListener('pointercancel',up);box.addEventListener('dragstart',e=>e.preventDefault());
+  },undefined,()=>{/* keep the CSS phone if the model can't load */});
+}
 </script>
 </body>
 </html>
