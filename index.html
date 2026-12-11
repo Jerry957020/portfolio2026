@@ -344,14 +344,14 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .ft .top{color:var(--mute)}.ft .top:hover{color:var(--ink)}
 .ft .fwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,96px);max-width:1600px;margin:0 auto;align-items:center}
 .ft .fL .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(40px,7vh,72px)}
-.ft .fR{display:flex;flex-direction:column;align-items:center;gap:18px;perspective:1200px}
-.ft .ph3m{display:none;position:relative;width:clamp(240px,min(24vw,38svh),360px);aspect-ratio:3/5;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-@media(max-width:900px){.ft .ph3m{width:min(72vw,340px)}}.ft .ph3m.on{display:block}.ft .ph3m.drag{cursor:grabbing}.ft .ph3m.drag .lt a{pointer-events:none}
+.ft .fR{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;perspective:1200px}
+.ft .ph3m{display:none;position:relative;width:clamp(280px,min(32vw,50svh),460px);aspect-ratio:3/5;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+@media(max-width:900px){.ft .ph3m{width:min(86vw,400px)}}.ft .ph3m.on{display:block}.ft .ph3m.drag{cursor:grabbing}.ft .ph3m.drag .lt a{pointer-events:none}
 .ft .ph3m>canvas,.ft .ph3m>.ph3css{position:absolute!important;inset:0}.ft .ph3css,.ft .ph3css *{pointer-events:none!important}.ft .ph3m.hov{cursor:pointer}.ft .ph3m .lt li a.hov{transform:scale(1.02);box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
 .ft .ph3m .scr3{position:relative;overflow:hidden;border-radius:42px;background:#eceef1}
 .ft .ph3m .scr3 .lt{height:100%;border-radius:0;padding-top:70px}
 .ft .ph3m .isl3{position:absolute;z-index:2;left:50%;top:14px;width:96px;height:28px;margin-left:-48px;border-radius:99px;background:#000}
-.ft .ph3d{--pw:clamp(200px,min(19vw,31svh),290px);--th:13px;width:var(--pw);aspect-ratio:9/19;perspective:1400px;animation:phF 6s ease-in-out infinite}
+.ft .ph3d{--pw:clamp(230px,min(23vw,38svh),330px);--th:13px;width:var(--pw);aspect-ratio:9/19;perspective:1400px;animation:phF 6s ease-in-out infinite}
 .ft .phB{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-20deg));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ft .phB.drag{cursor:grabbing}
 .ft .phB.drag .lt a{pointer-events:none}
@@ -433,8 +433,6 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
         </div>
         </div>
       </div></div>
-      <p class="rot" aria-hidden="true">↻ 按住拖曳，可以旋轉手機</p>
-      <a class="ltl" href="https://linktr.ee/JerryLiu" target="_blank" rel="noopener">linktr.ee/JerryLiu ↗</a>
     </div>
   </div>
   <div class="fbar"><span>© 2026 Jerry Liu 劉雋睿. All rights reserved.</span><span>作品內容與圖像版權屬原作者及合作單位所有，未經同意請勿轉載。</span><button class="top" type="button" id="toTop">回到頂端 ↑</button></div>
@@ -968,7 +966,7 @@ function init(){
     const faceCheck=()=>{nrm.set(0,0,1).applyQuaternion(rig.quaternion);tmp.copy(cam.position).sub(o.getWorldPosition(new THREE.Vector3()));el.style.visibility=nrm.dot(tmp)>0?'visible':'hidden'};
     box.append(renderer.domElement,css.domElement);box.classList.add('on');fb.style.display='none';
     const fit=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;renderer.setSize(w,h);css.setSize(w,h);cam.aspect=w/h;
-      const d=Math.max(size.y*1.06/2/Math.tan(cam.fov*Math.PI/360),size.x*1.6/2/Math.tan(cam.fov*Math.PI/360)/cam.aspect);cam.position.set(0,0,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix();draw()};
+      const d=Math.max(size.y*1.0/2/Math.tan(cam.fov*Math.PI/360),size.x*1.6/2/Math.tan(cam.fov*Math.PI/360)/cam.aspect);cam.position.set(0,0,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix();draw()};
     // drag to rotate (with a little inertia); a drag never counts as a click on a link
     let rx=.12,ry=-.42,vx=0,vy=0,down=null,drag=false,last=0,run=false,t0=performance.now();
     const apply=t=>{rig.rotation.set(rx,ry,0);cssRig.rotation.set(rx,ry,0);const f=Math.sin((t-t0)/1000*1.05)*3;rig.position.y=cssRig.position.y=f};
