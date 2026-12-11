@@ -342,7 +342,27 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .ft .tbd{color:var(--mute);font-size:13px}
 .ft .fbar{max-width:1600px;margin:clamp(48px,8vh,96px) auto 0;padding-top:20px;border-top:1px solid rgba(236,227,207,.1);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .ft .top{color:var(--mute)}.ft .top:hover{color:var(--ink)}
-@media(max-width:800px){.ft .fg{grid-template-columns:1fr 1fr}.ft .fg>div:first-child{grid-column:1/-1}}
+.ft .fwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,96px);max-width:1600px;margin:0 auto;align-items:center}
+.ft .fL .fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(40px,7vh,72px)}
+.ft .fR{display:flex;flex-direction:column;align-items:center;gap:18px;perspective:1200px}
+.ft .phn{position:relative;width:clamp(240px,21vw,310px);aspect-ratio:9/19;border-radius:46px;padding:11px;background:linear-gradient(145deg,#2b2b2b,#0c0c0c 40%,#1d1d1d);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 0 0 4px #050505,0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(236,227,207,.06);transform:rotateY(-10deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:phF 6s ease-in-out infinite}
+.ft .phn:hover{transform:rotateY(0) rotateX(0)}
+@keyframes phF{50%{translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.ft .phn{animation:none}}
+.ft .isl{position:absolute;z-index:2;left:50%;top:20px;width:30%;height:24px;margin-left:-15%;border-radius:99px;background:#000}
+.ft .lt{height:100%;border-radius:36px;background:#eceef1;overflow-y:auto;scrollbar-width:none;padding:64px 16px 28px;text-align:center;color:#111;font-family:Inter,"Noto Sans TC",system-ui,sans-serif}
+.ft .lt::-webkit-scrollbar{display:none}
+.ft .lt .av{display:block;width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto}
+.ft .lt .nm{margin:14px 0 6px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.ft .lt .ig{display:inline-flex;color:#111;padding:4px}
+.ft .lt .ig:hover{text-decoration:none;opacity:.7}
+.ft .lt ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;font-size:13.5px}
+.ft .lt li a{display:block;padding:15px 12px;border-radius:14px;background:#fff;color:#111;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
+.ft .lt li a:hover{text-decoration:none;transform:scale(1.02);box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+.ft .ltl{font-size:13px;color:var(--mute)!important;letter-spacing:.04em}
+@media(max-width:900px){.ft .fwrap{grid-template-columns:1fr}.ft .fR{margin-top:24px}}
+@media(max-width:640px){.ft .fL .fg{grid-template-columns:1fr 1fr}}
+
 .cmail{color:var(--acc);font:inherit;padding:0;position:relative;text-align:left}
 .ct .cmail{margin-left:0;border:0;border-radius:0;min-height:0;padding:0;font-size:inherit;color:var(--acc)}
 .cmail:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
@@ -358,20 +378,41 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 </style>
 <div class="ftmask" id="ftmask" aria-hidden="true"></div>
 <footer class="ft" id="contact">
-  <div class="fg">
-    <div><p class="wm"><span class="a">Jerry L.</span><span class="b">Design</span></p><p class="lead">UI／UX、動態網頁、動畫與視覺設計。歡迎聊聊你的專案。</p><a class="cta" href="form.html">填寫合作需求表單 →</a></div>
-    <div><h3>Contact</h3><ul>
-      <li><button class="cmail" type="button" title="點一下複製">goodboyjerry11@gmail.com</button></li>
-      <li><a href="https://www.behance.net/gallery/253958175/Portfolio-JerryL" target="_blank" rel="noopener">Behance ↗</a></li>
-      <li><a href="tel:+886922264323">0922-264-323</a></li>
-      <li><a href="https://line.me/ti/p/~jerry611278" target="_blank" rel="noopener">Line：jerry611278</a></li>
-    </ul></div>
-    <div><h3>Location</h3><ul>
-      <li>新北市中和區</li><li class="tbd">New Taipei City, Taiwan</li><li class="tbd">詳細地址（待補）</li>
-    </ul></div>
-    <div><h3>Services</h3><ul>
-      <li>UI／UX 設計</li><li>動態網頁設計</li><li>動畫設計</li><li>視覺設計</li>
-    </ul></div>
+  <div class="fwrap">
+    <div class="fL">
+      <p class="wm"><span class="a">Jerry L.</span><span class="b">Design</span></p><p class="lead">UI／UX、動態網頁、動畫與視覺設計。歡迎聊聊你的專案。</p><a class="cta" href="form.html">填寫合作需求表單 →</a>
+      <div class="fg">
+        <div><h3>Contact</h3><ul>
+          <li><button class="cmail" type="button" title="點一下複製">goodboyjerry11@gmail.com</button></li>
+          <li><a href="https://www.behance.net/gallery/253958175/Portfolio-JerryL" target="_blank" rel="noopener">Behance ↗</a></li>
+          <li><a href="tel:+886922264323">0922-264-323</a></li>
+          <li><a href="https://line.me/ti/p/~jerry611278" target="_blank" rel="noopener">Line：jerry611278</a></li>
+        </ul></div>
+        <div><h3>Location</h3><ul>
+          <li>新北市中和區</li><li class="tbd">New Taipei City, Taiwan</li><li class="tbd">詳細地址（待補）</li>
+        </ul></div>
+        <div><h3>Services</h3><ul>
+          <li>UI／UX 設計</li><li>動態網頁設計</li><li>動畫設計</li><li>視覺設計</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="fR">
+      <div class="phn" aria-label="Jerry Liu 的連結頁">
+        <i class="isl" aria-hidden="true"></i>
+        <div class="lt">
+          <img class="av" src="img/lt-avatar.jpg" alt="Jerry Liu 大頭照" width="88" height="88" loading="lazy">
+          <p class="nm">JerryLiu</p>
+          <a class="ig" href="https://www.instagram.com/j_e_rry1278" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <ul>
+            <li><a href="https://www.behance.net/gallery/253958175/Portfolio-JerryL" target="_blank" rel="noopener">Portfolio @JerryL :: Behance</a></li>
+            <li><a href="https://www.cake.me/dashboard?ref=dashboard_navs_profile" target="_blank" rel="noopener">CakeResume履歷</a></li>
+            <li><a href="https://www.instagram.com/j_e_rry1278" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://line.me/ti/p/T9pf7tANfY" target="_blank" rel="noopener">LINE</a></li>
+          </ul>
+        </div>
+      </div>
+      <a class="ltl" href="https://linktr.ee/JerryLiu" target="_blank" rel="noopener">linktr.ee/JerryLiu ↗</a>
+    </div>
   </div>
   <div class="fbar"><span>© 2026 Jerry Liu 劉雋睿. All rights reserved.</span><span>作品內容與圖像版權屬原作者及合作單位所有，未經同意請勿轉載。</span><button class="top" type="button" id="toTop">回到頂端 ↑</button></div>
 </footer>
