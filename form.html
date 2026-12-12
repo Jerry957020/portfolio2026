@@ -19,7 +19,7 @@
    PICTURE: the wordmark and the form itself
    COLOUR and TYPE: black, beige ink, warm grey; jf Jinxuan / Inter, Pinyon Script + Cormorant for the wordmark
    LAYOUT: left intro column, right form column; stacks on narrow screens */
-:root{color-scheme:dark;--ink:#ece3cf;--mute:#a59c8a;--line:rgba(236,227,207,.16);--soft:rgba(236,227,207,.06)}
+:root{color-scheme:dark;--neon:#39ff14;--ink:#e8f3e4;--mute:#86977f;--line:rgba(57,255,20,.18);--soft:rgba(57,255,20,.06)}
 *{box-sizing:border-box;min-width:0}
 html,*{scrollbar-width:none}html::-webkit-scrollbar,*::-webkit-scrollbar{display:none}
 body{margin:0;background:#000;color:var(--ink);font:16px/1.65 "jf-jinxuan-fresh2.2","jf金萱鮮摘","jf-jinxuan","jf金萱",Inter,"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -27,7 +27,6 @@ html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3
 a,button,label,select,[role=button]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%283.5%203.5%29%20rotate%28-45%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%200%20L7%2013%20L5.2%2017%20L-5.2%2017%20L-7%2013%20Z%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M0%201.5%20V9%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2210.6%22%20r%3D%221.7%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Crect%20x%3D%22-5.2%22%20y%3D%2218.2%22%20width%3D%2210.4%22%20height%3D%224.6%22%20rx%3D%221%22%20fill%3D%22%23111%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") 3 3,pointer!important}
 input,textarea{cursor:text}
 button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -35,13 +34,11 @@ button,input,textarea,select{font:inherit;color:inherit}
 <style>
 .tb{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,64px)}
 .tb a{color:var(--mute);text-decoration:none;font-size:14px}.tb a:hover{color:var(--ink)}
-.wm{font-weight:400;line-height:1;white-space:nowrap;margin:0}.wm .a{font-family:"Pinyon Script",cursive;font-size:32px}.wm .b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin-left:.2em}
+.wm{font-weight:400;line-height:1;white-space:nowrap;margin:0;color:var(--neon)}.wm .a{font-family:"Pinyon Script",cursive;font-size:32px}.wm .b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin-left:.2em}
 main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(32px,6vw,120px);max-width:1440px;margin:0 auto;padding:clamp(24px,6vh,72px) clamp(20px,5vw,80px) 96px}
 .intro{position:sticky;top:32px;align-self:start}
-.eyb{margin:0 0 8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1.02;margin:0 0 20px;text-wrap:balance}
 h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1 em{font-family:"Pinyon Script",cursive;font-style:normal;font-weight:400}
 .intro p{color:color-mix(in srgb,var(--ink) 78%,transparent);max-width:40ch;margin:0 0 14px;font-size:15px}
 .steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;font-size:14px;color:var(--mute)}
 .steps li{display:flex;gap:12px;align-items:baseline}.steps b{color:var(--ink);font-weight:500;min-width:4.5em}
@@ -59,26 +56,26 @@ h1 em{font-family:"Pinyon Script",cursive;font-style:normal;font-weight:400}
 form{display:grid;gap:28px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
 legend,.lb{font-size:14px;color:var(--mute);margin-bottom:10px;padding:0}
-.req{color:var(--ink);margin-left:4px}
+.req{color:var(--neon);margin-left:4px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:600px){.row{grid-template-columns:1fr}}
 .fld{display:grid;gap:8px}
 .fld input,.fld textarea,.fld select{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px;outline:none;transition:border-color .2s,background .2s}
 .fld select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
 .fld select option{background:#111;color:var(--ink)}
 .fld textarea{min-height:150px;resize:vertical;line-height:1.6}
-.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--ink);background:rgba(236,227,207,.09)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--neon);background:rgba(57,255,20,.09)}
 .err{font-size:13px;color:#f0a37a}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:15px;transition:background .2s,color .2s,border-color .2s}
-.chips label:hover span{border-color:var(--ink)}
-.chips input:checked+span{background:var(--ink);color:#000;border-color:var(--ink)}
+.chips label:hover span{border-color:var(--neon)}
+.chips input:checked+span{background:var(--neon);color:#000;border-color:var(--neon)}
 .chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 .cnt{font-size:12px;color:var(--mute);text-align:right}
 .act{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.btn{min-height:50px;padding:0 26px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#000;font-size:16px;font-weight:500;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn{min-height:50px;padding:0 26px;border-radius:99px;border:1px solid var(--neon);background:var(--neon);color:#000;font-size:16px;font-weight:500;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--neon);border-color:var(--line)}
 .note{font-size:13px;color:var(--mute)}
 </style>
   <form id="f" novalidate>
