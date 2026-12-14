@@ -425,7 +425,7 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 
 /* ---------- graphic works flipbook (about, right half) ---------- */
 .gfx{position:absolute;inset:0;pointer-events:none}
-.book{position:absolute;left:calc(50% + var(--bx,0px));top:50%;width:calc(var(--pw,300px)*2);height:var(--ph,400px);transform:translate(-50%,-50%);perspective:calc(var(--pw,300px)*7);perspective-origin:50% 30%;opacity:var(--bo,0);transition:opacity .5s;pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book{--gap:calc(var(--pw,300px)*.08);position:absolute;left:calc(50% + var(--bx,0px));top:50%;width:calc(var(--pw,300px)*2);height:var(--ph,400px);transform:translate(-50%,-50%);perspective:calc(var(--pw,300px)*7);perspective-origin:50% 30%;opacity:var(--bo,0);transition:opacity .5s;pointer-events:auto;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .book.drag{cursor:grabbing}
 .bkT{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--pw,300px)*-.35)) rotateX(calc(-8deg + var(--rx,0deg))) rotateY(var(--ry,0deg)) rotateZ(-1.5deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .book::after{content:"";position:absolute;left:8%;right:8%;bottom:-7%;height:10%;background:radial-gradient(closest-side,rgba(57,255,20,.2),transparent);filter:blur(8px);pointer-events:none}
@@ -727,7 +727,7 @@ const rvs=[...ab.querySelectorAll('.rv')],book=document.getElementById('book'),l
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let flat=false,sh=110,h0=0,RW=0,RH=0;
 function build(){sec.classList.remove('flat');stage.style.paddingTop='';const H=stage.clientHeight;sh=Math.max(70,Math.min(120,H*.13));
   flat=reduce||innerWidth<900;if(flat)sec.classList.add('flat');stage.style.paddingTop=(40+sh+20)+'px';
-  RW=abR.clientWidth;RH=abR.clientHeight;const ph=Math.min(Math.min(RH*.7,RW*.9/1.5,620)*1.5,RH*.8),pw=ph*.75;gfx.style.setProperty('--ph',ph.toFixed(1)+'px');gfx.style.setProperty('--pw',pw.toFixed(1)+'px');if(!flat){const tx=[...ab.querySelectorAll('.ab2r > *')].reduce((m,e)=>Math.max(m,e.getBoundingClientRect().right),0),L=abR.getBoundingClientRect().left;gfx.style.setProperty('--bx',Math.max(0,tx+40-(L+RW/2-pw)).toFixed(1)+'px')}else gfx.style.setProperty('--bx','0px');h0=0;draw()}
+  RW=abR.clientWidth;RH=abR.clientHeight;const ph=Math.min(Math.min(RH*.7,RW*.9/1.5,620)*1.2,RH*.8),pw=ph*.75;gfx.style.setProperty('--ph',ph.toFixed(1)+'px');gfx.style.setProperty('--pw',pw.toFixed(1)+'px');if(!flat){const tx=[...ab.querySelectorAll('.ab2r > *')].reduce((m,e)=>Math.max(m,e.getBoundingClientRect().right),0),L=abR.getBoundingClientRect().left;gfx.style.setProperty('--bx',Math.max(0,tx+40-(L+RW/2-pw*1.08)).toFixed(1)+'px')}else gfx.style.setProperty('--bx','0px');h0=0;draw()}
 // standing panels: the works stand like fins around one vertical axis and turn slowly around it; drag to spin
 var bS=0,bOn=false,bRaf=0,bLast=0,bDrag=null,bGlide=null,bHold=0;
 const NW=WK.length,mod=i=>((i%NW)+NW)%NW,STEPA=360/NW;
@@ -736,7 +736,7 @@ leaves.forEach((l,k)=>{face(l.fr,k);face(l.bk,k)});
 const finA=k=>STEPA*k-STEPA*bS;
 function renderBook(){
   leaves.forEach((l,k)=>{const a=finA(k),c=Math.cos(a*Math.PI/180);
-    l.style.transform=`rotateY(${a.toFixed(2)}deg)`;
+    l.style.transform=`rotateY(${a.toFixed(2)}deg) translateX(var(--gap))`;
     l.style.setProperty('--s',((1-Math.abs(c))*.55).toFixed(2))});}
 function bookTick(now){bRaf=0;if(!bOn)return;const dt=Math.min(50,now-(bLast||now));bLast=now;
   if(bGlide){bS+=(bGlide.to-bS)*Math.min(1,dt/110);if(Math.abs(bGlide.to-bS)<.002){bS=bGlide.to;bGlide=null;bHold=now+1400}}
