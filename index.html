@@ -393,7 +393,6 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .ph li button:hover{background:var(--bg)}.ph li button[aria-current=true]{background:var(--bg);box-shadow:inset 3px 0 0 var(--acc)}
 .ph li img{width:56px;height:56px;object-fit:cover;object-position:top;border-radius:4px}
 .ph li span{font-size:15px}.ph li small{display:block;color:var(--mute);font-size:13px}
-.ph .hint{color:var(--mute);font-size:13px;margin-top:12px}
 @media(max-width:700px){.ph{grid-template-columns:1fr}.ph .stage img{max-height:58vh}}
 .br{border-radius:8px;overflow:hidden;background:var(--bg)}
 .brt{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--bg2);flex-wrap:wrap}
@@ -419,7 +418,6 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .lb.open{display:flex}.lb img{max-width:100%;max-height:100%;object-fit:contain}
 .lb button{position:absolute;color:#fff;font-size:22px;min-width:48px;min-height:48px;border-radius:99px}
 .lb button:hover{background:#fff2}.lb .x{top:10px;right:10px}.lb .p{left:8px;top:50%;translate:0 -50%}.lb .q{right:8px;top:50%;translate:0 -50%}
-.lb .c{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ccc;font-size:14px}
 @media(max-width:600px){.lb{padding:56px 8px}}
 
 
@@ -475,7 +473,7 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 }
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="圖片檢視">
-  <img id="lbImg" alt=""><span class="c" id="lbCap"></span>
+  <img id="lbImg" alt="">
   <button class="x" id="lbX" aria-label="關閉">✕</button><button class="p" id="lbP" aria-label="上一張">←</button><button class="q" id="lbQ" aria-label="下一張">→</button>
 </div>
 
@@ -533,7 +531,7 @@ const $=s=>document.querySelector(s),body=document.body;
 let cvId=null,lastFocus=null,keyHandler=null;
 function block(b,bi){
   const head=`<h3>${b.h}</h3><p class="sub">${b.sub||''}</p>`;
-  if(b.t==='phones')return `<section class="blk" data-b="${bi}">${head}<div class="ph"><div class="stage"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></div><div><ol>${b.items.map((it,i)=>`<li><button data-i="${i}" aria-current="${i===0}"><img src="${it[0]}" alt=""><span>${it[1]}<small>${it[2]||''}</small></span></button></li>`).join('')}</ol><p class="hint">${b.items.length} 個畫面 · 點畫面可以放大</p></div></div></section>`;
+  if(b.t==='phones')return `<section class="blk" data-b="${bi}">${head}<div class="ph"><div class="stage"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></div><div><ol>${b.items.map((it,i)=>`<li><button data-i="${i}" aria-current="${i===0}"><img src="${it[0]}" alt=""><span>${it[1]}<small>${it[2]||''}</small></span></button></li>`).join('')}</ol></div></div></section>`;
   if(b.t==='browser')return `<section class="blk" data-b="${bi}">${head}<div class="br"><div class="brt"><i></i><i></i><i></i><div class="tabs">${b.items.map((it,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${it[1]}</button>`).join('')}</div><span class="pct">0%</span></div><div class="brp"><i></i></div><div class="brs" tabindex="0" aria-label="頁面捲動區"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></div></div></section>`;
   if(b.t==='zoom')return `<section class="blk zm" data-b="${bi}">${head}<div class="zc"><button data-z="-1" aria-label="縮小">−</button><button data-z="1" aria-label="放大">＋</button><button data-z="0">重設</button><span>100%</span></div><div class="zv"><img src="${b.src}" alt="${b.h}"></div></section>`;
   if(b.t==='gallery')return `<section class="blk" data-b="${bi}">${head}<div class="gal">${b.items.map((it,i)=>`<button data-i="${i}" aria-label="放大：${it[1]}"><img src="${it[0]}" alt="${it[1]}" loading="lazy"></button>`).join('')}</div></section>`;
@@ -578,7 +576,7 @@ $('#cvClose').addEventListener('click',()=>{history.replaceState(null,'',locatio
 
 /* lightbox */
 let lbItems=[],lbI=0;
-function showLb(){$('#lbImg').src=lbItems[lbI][0];$('#lbImg').alt=lbItems[lbI][1];$('#lbCap').textContent=`${lbItems[lbI][1]}　${lbI+1}／${lbItems.length}`}
+function showLb(){$('#lbImg').src=lbItems[lbI][0];$('#lbImg').alt=lbItems[lbI][1]}
 function openLb(items,i){lbItems=items;lbI=i;showLb();$('#lb').classList.add('open');$('#lbX').focus()}
 const closeLb=()=>$('#lb').classList.remove('open');
 $('#lbX').onclick=closeLb;$('#lbP').onclick=()=>{lbI=(lbI-1+lbItems.length)%lbItems.length;showLb()};$('#lbQ').onclick=()=>{lbI=(lbI+1)%lbItems.length;showLb()};
