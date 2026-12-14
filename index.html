@@ -351,7 +351,7 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .cvinfo .d{border-top:1px solid var(--line);padding-top:18px}.cvinfo .d p{margin:0 0 12px;font-size:15px;line-height:1.75}
 .cvinfo .tags{margin-top:18px}
 .cvm{min-width:0;min-height:0;overflow-y:auto;scrollbar-width:none}.cvm::-webkit-scrollbar{display:none}
-.cvin{padding:clamp(28px,4vw,56px) clamp(20px,4vw,64px) 96px}
+.cvin{padding:clamp(28px,4vw,56px) clamp(20px,4vw,64px) 96px}.cvin.full{padding:0}.cvin.full .blk.cvx{margin:0}
 .cvx{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(20px,4vw,56px);margin:calc(-1*clamp(28px,4vw,56px)) calc(-1*clamp(20px,4vw,64px)) 0}
 .cvx button{display:block;max-width:100%}.cvx img{display:block;max-width:100%;max-height:calc(100svh - 2*clamp(20px,4vw,56px));width:auto;height:auto;border-radius:4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .cvh{margin-bottom:24px}
@@ -412,8 +412,8 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .gal{columns:4 200px;column-gap:14px}
 .gal button{display:block;width:100%;margin:0 0 14px;break-inside:avoid;border-radius:4px;overflow:hidden;background:var(--bg2)}
 .gal img{display:block;width:100%;height:auto;transition:transform .35s}.gal button:hover img{transform:scale(1.03)}
-.cvx .gal{columns:auto}.cvx .gal button{width:auto;margin:0 auto;background:none;border-radius:4px}.cvx .gal img{width:auto;max-width:100%;max-height:calc(100svh - 2*clamp(20px,4vw,56px))}.cvx .gal button:hover img{transform:none}.blk.cvx{margin-top:calc(-1*clamp(28px,4vw,56px))}
-@media(max-width:899px){.cvx .gal img{width:100%;max-height:none}.blk.cvx{margin-top:0}}
+.blk.cvx{display:block;height:100vh;height:100svh;min-height:0;padding:0;margin:calc(-1*clamp(28px,4vw,56px)) calc(-1*clamp(20px,4vw,64px)) 0}.cvx .gal{columns:auto;height:100%}.cvx .gal button{display:block;width:100%;height:100%;margin:0;border-radius:0;background:none}.cvx .gal img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0;box-shadow:none}.cvx .gal button:hover img{transform:none}
+@media(max-width:899px){.blk.cvx{height:auto;margin:calc(-1*clamp(28px,4vw,56px)) calc(-1*clamp(20px,4vw,64px)) 0}.cvx .gal img{height:auto}}
 </style>
 
 <style>
@@ -557,7 +557,7 @@ function openCase(id){
   if(p.notes)h+=`<section class="blk"><h3>設計重點</h3><p class="sub">UI、Design、UX 三個面向</p><div class="notes">${p.notes.map(n=>`<div><b>${n[0]}</b><p>${n[1]}</p></div>`).join('')}</div></section>`;
   if(p.pers)h+=`<section class="blk"><h3>人物誌</h3><p class="sub">目標使用者</p><div class="pers">${p.pers.map(x=>`<div class="pc"><h4>${x.n}</h4><div class="r">${x.r}</div><dl>${x.tr?`<dt>個性</dt><dd>${x.tr}</dd>`:''}<dt>${x.p?'目標':'需求'}</dt><dd><ul>${x.g.map(g=>`<li>${g}</li>`).join('')}</ul></dd>${x.p?`<dt>痛點</dt><dd><ul>${x.p.map(q=>`<li><b>${q[0]}</b>：${q[1]}</li>`).join('')}</ul></dd>`:''}</dl></div>`).join('')}</div></section>`;
   (p.blocks||[]).forEach((b,bi)=>h+=block(b,bi));
-  $('#cvBody').innerHTML=h;wire(p);mountImac($('#cvBody'));
+  $('#cvBody').innerHTML=h;$('#cvBody').classList.toggle('full',gw);wire(p);mountImac($('#cvBody'));
   const cv=$('#cv');if(!cv.classList.contains('open')){cv.classList.add('open');body.style.overflow='hidden';$('#cvClose').focus({focusVisible:false})}cv.scrollTop=0;$('#cvM').scrollTop=0;$('#cvInfo').scrollTop=0;
 }
 function closeCase(){cvId=null;$('#cv').classList.remove('open');body.style.overflow='';if(lastFocus)lastFocus.focus()}
