@@ -162,6 +162,9 @@ input{cursor:text}
   </div>
  </div>
 </section>
+<section class="bhS" id="behance" aria-label="Behance 作品集">
+  <iframe src="https://www.behance.net/embed/project/253958175?ilo0=1" title="Behance：Portfolio-JerryL" allowfullscreen loading="lazy" frameborder="0" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</section>
 <section class="hold" id="showcase" aria-roledescription="carousel" aria-label="UI 作品輪播">
   <i class="snapm" style="top:0"></i><i class="snapm" style="top:100svh"></i><i class="snapm" style="top:200svh"></i><i class="snapm" style="top:300svh"></i>
   <div class="holdS"><div class="dial">
@@ -461,6 +464,10 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 .scnB:has(button:hover) button:not(:hover){filter:brightness(.55)}
 @keyframes scnIn{from{opacity:0;transform:translateY(18px)}}
 @media(max-width:899px){.blk.scn{height:auto}.scnB{height:auto;width:100%}}
+
+/* Behance embed, just before the UI works */
+.bhS{padding:clamp(48px,8vh,96px) 0;display:flex;justify-content:center}
+.bhS iframe{display:block;width:100%;max-width:1920px;aspect-ratio:404/316;max-height:90vh;max-height:90svh;border:0;background:#000}
 /* ---------- responsive: phones and tablets ---------- */
 .gwT{display:none}
 .about.flat .abR{position:relative;width:100%;height:auto;display:flex;flex-direction:column;align-items:center;padding:0 0 8px}
