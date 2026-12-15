@@ -458,8 +458,8 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,5vw,96
 @media(max-width:600px){.gstrip a{height:min(46svh,320px)}}
 
 /* cursor tag: a small neon label next to the pen cursor that says where a link goes */
-.ctag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;padding:5px 12px 6px;background:var(--neon);color:#000;font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;transform-origin:0 0;opacity:0;scale:.6;transition:opacity .16s,scale .2s cubic-bezier(.2,.9,.3,1.3)}
-.ctag.on{opacity:1;scale:1}
+.ctag{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;padding:5px 12px 6px;background:var(--neon);color:#000;font:500 15px/1 Inter,system-ui,sans-serif;letter-spacing:.01em;white-space:nowrap;opacity:0;font-variant-numeric:tabular-nums}
+.ctag.on{opacity:1}
 @media(hover:none),(pointer:coarse){.ctag{display:none}}
 
 /* scene: a brand set laid out on black, every object cut out and clickable on its own */
@@ -983,11 +983,16 @@ function label(t){if(!t||!t.closest)return '';
     if(/關閉/.test(l))return 'close';if(/上一/.test(l))return 'prev';if(/下一/.test(l))return 'next';
     if(b.classList.contains('cmail'))return 'copy';}
   return ''}
-let x=0,y=0,raf=0,cur='';
+let x=0,y=0,raf=0,cur='',sct=0;
+// the label appears in place and resolves from scrambled characters
+const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*/<>';
+function scramble(t){cancelAnimationFrame(sct);const t0=performance.now(),D=320;
+  const step=now=>{const k=Math.min(1,(now-t0)/D),n=Math.floor(k*t.length);
+    tag.textContent=t.slice(0,n)+[...t.slice(n)].map(c=>c===' '?' ':GL[Math.random()*GL.length|0]).join('');
+    if(k<1)sct=requestAnimationFrame(step)};sct=requestAnimationFrame(step)}
 const move=()=>{raf=0;tag.style.transform=`translate(${x+18}px,${y+24}px)`};
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;
-  const l=label(e.target);if(l!==cur){cur=l;if(l)tag.textContent=l;tag.classList.toggle('on',!!l)}
-  if(!raf)raf=requestAnimationFrame(move)},{passive:true});
+  const l=label(e.target);if(!raf)raf=requestAnimationFrame(move);if(l!==cur){cur=l;if(l){move();scramble(l)}else cancelAnimationFrame(sct);tag.classList.toggle('on',!!l)}},{passive:true});
 document.addEventListener('pointerleave',()=>{cur='';tag.classList.remove('on')});
 addEventListener('blur',()=>{cur='';tag.classList.remove('on')});
 addEventListener('hashchange',()=>{cur='';tag.classList.remove('on')});
