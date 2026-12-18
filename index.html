@@ -91,9 +91,9 @@ input{cursor:text}
 .disc{position:absolute;inset:0}
 .it{position:absolute;left:0;top:0;width:var(--w);height:var(--h);margin:calc(var(--h)/-1) 0 0 calc(var(--w)/-2);transform-origin:50% 100%;cursor:pointer;will-change:transform,opacity}
 .it::after{content:"";position:absolute;inset:-2px;background:var(--bg);opacity:var(--dim,0);pointer-events:none}
-.it img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 22px 24px rgba(0,0,0,.5));pointer-events:none;user-select:none}
+.it img{width:100%;height:100%;object-fit:contain;object-position:bottom;pointer-events:none;user-select:none}
 .it.fit img{object-fit:cover;object-position:top;border-radius:12px;}
-.it i{position:absolute;left:10%;right:10%;bottom:-14px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);z-index:-1}
+.it i{display:none}
 .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end;padding-top:22px;margin-top:6px}
 .info .txt{transition:opacity .3s}.info .txt.fade{opacity:0}
 .info h2{font-size:clamp(20px,calc(2.2*var(--vw)),26px);letter-spacing:-.01em;margin:4px 0 2px}
@@ -190,7 +190,7 @@ input{cursor:text}
     <div class="info">
       <div class="txt" id="dTxt" aria-live="polite"></div>
     </div>
-    <div class="arw lock"><button id="dPrev" aria-label="上一個作品" data-cur="prev"></button><button id="dNext" aria-label="下一個作品" data-cur="next"></button></div>
+    <div class="arw"><button id="dPrev" aria-label="上一個作品" data-cur="prev"></button><button id="dNext" aria-label="下一個作品" data-cur="next"></button></div>
   </div></div>
 </section>
 
@@ -377,10 +377,10 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,calc(5
 .cvx button{display:block;max-width:100%}.cvx img{display:block;max-width:100%;max-height:calc(100svh - 2*clamp(20px,calc(4*var(--vw)),56px));width:auto;height:auto;border-radius:4px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 .cvh{margin-bottom:24px}
 .cvh .hero{margin:0;display:grid;place-items:center}
-.cvh .hero>img{width:100%;max-height:min(56vh,520px);object-fit:contain;filter:drop-shadow(0 30px 34px rgba(0,0,0,.6));animation:bob 5s ease-in-out infinite}
+.cvh .hero>img{width:100%;max-height:min(56vh,520px);object-fit:contain;animation:bob 5s ease-in-out infinite}
 .cvh .hero.fit>img{object-fit:cover;object-position:top;aspect-ratio:4/3;border-radius:12px;}
 
-.imac{position:relative;width:100%;aspect-ratio:1300/1136;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+.imac{position:relative;width:100%;aspect-ratio:1300/1136}
 .imac>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .imac .scr{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden;transform-origin:0 0;background:#fff}
 .imac .pgv{will-change:transform}.imac .pgv img{display:block;width:100%;height:auto}
@@ -409,7 +409,7 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,calc(5
 .pc dt{font-size:13px;color:var(--acc);font-weight:500;margin-top:12px}.pc dd{margin:4px 0 0;font-size:15px}
 .pc ul{margin:4px 0 0;padding-left:18px;font-size:15px}.pc li b{font-weight:600}
 .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,calc(4*var(--vw)),48px);align-items:center;background:var(--bg2);border-radius:14px;padding:clamp(20px,calc(4*var(--vw)),48px)}
-.ph .stage{display:grid;place-items:center}.ph .stage img{filter:drop-shadow(0 24px 30px rgba(0,0,0,.5))}.ph .stage img{max-height:min(68vh,620px);width:auto;max-width:100%;transition:opacity .25s}
+.ph .stage{display:grid;place-items:center}.ph .stage img{max-height:min(68vh,620px);width:auto;max-width:100%;transition:opacity .25s}
 .ph ol{list-style:none;margin:0;padding:0;counter-reset:s}
 .ph li button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:10px;border-radius:6px;min-height:64px}
 .ph li button:hover{background:var(--bg)}.ph li button[aria-current=true]{background:var(--bg);box-shadow:inset 3px 0 0 var(--acc)}
@@ -476,7 +476,7 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,calc(5
 .scnB{position:relative;height:100%;max-width:100%}
 .scnB button{position:absolute;padding:0;background:none;border:0;animation:scnIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d);transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
 .scnB img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
-.scnB button:hover,.scnB button:focus-visible{transform:translateY(-6px) scale(1.035);filter:drop-shadow(0 0 18px rgba(var(--nrgb),.45)) drop-shadow(0 18px 24px rgba(0,0,0,.8));z-index:2}
+.scnB button:hover,.scnB button:focus-visible{transform:translateY(-6px) scale(1.035);filter:drop-shadow(0 0 18px rgba(var(--nrgb),.45));z-index:2}
 .scnB:has(button:hover) button:not(:hover){filter:brightness(.55)}
 @keyframes scnIn{from{opacity:0;transform:translateY(18px)}}
 @media(max-width:899px){.blk.scn{height:auto}.scnB{height:auto;width:100%}}
@@ -768,9 +768,9 @@ const vis=L.map(()=>0);txt.style.opacity=0;
 function reveal(i){if(vis[i]>=1)return;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/700);vis[i]=Math.max(vis[i],1-Math.pow(1-k,3));draw();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(i===0)txt.style.opacity=''}
 new IntersectionObserver(es=>{if(es[0].isIntersecting)reveal(0)},{threshold:.45}).observe(document.getElementById('ring'));
 let intro=true;const arw=document.querySelector('.arw');
-function go(d){rot+=d*STEP;cur=((cur+d)%N+N)%N;animate();info()}
+function go(d){rot+=d*STEP;cur=((cur+d)%N+N)%N;reveal(cur);animate();info()}
 function introStep(){if(!intro)return;const r=$('#showcase').getBoundingClientRect();const idx=Math.max(0,Math.min(N-1,Math.round(-r.top/innerHeight)));
-  for(let k=0;k<=idx;k++)reveal(k);if(idx!==cur)go(idx-cur);if(idx===N-1){intro=false;arw.classList.remove('lock');0}}
+  for(let k=0;k<=idx;k++)reveal(k);if(idx!==cur)go(idx-cur);if(idx===N-1){intro=false}}
 let itk=false;addEventListener('scroll',()=>{if(intro&&!itk){itk=true;requestAnimationFrame(()=>{itk=false;introStep()})}},{passive:true});
 $('#dPrev').onclick=()=>go(-1);$('#dNext').onclick=()=>go(1);
 txt.addEventListener('click',e=>{const b=e.target.closest('.go');if(b)location.hash=b.dataset.id});
