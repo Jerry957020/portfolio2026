@@ -38,8 +38,9 @@
 :root{color-scheme:dark;--nrgb:57,255,20;--on:#000;--panel:#0b0d0a;--rnd:#6f8a68;--lbg:rgba(10,10,12,.92);--neon:#39ff14;--bg:#000;--bg2:rgba(255,255,255,.05);--ink:#e8f3e4;--mute:#86977f;--line:rgba(var(--nrgb),.16);--acc:#39ff14;--ok:#5fcf8c;--todo:#f3a25a;--plan:#a6b4cc;--grad:#000}
 :root[data-theme=light]{color-scheme:light;--nrgb:31,75,255;--on:#fff;--panel:#e8e9ed;--rnd:#9aa3c4;--lbg:rgba(244,245,242,.95);--neon:#1f4bff;--bg:#f4f5f2;--bg2:rgba(0,0,0,.04);--ink:#111317;--mute:#5f6672;--line:rgba(31,75,255,.2);--acc:#1f4bff;--grad:#f4f5f2}
 *{box-sizing:border-box;min-width:0}
+html.gl{scroll-snap-type:none!important}
 html{scroll-snap-type:y mandatory;background:var(--bg)}:root{--vw:min(1vw,19.2px);--gx:max(0px,calc((100vw - 1920px)/2))}@media(max-width:700px){html{scroll-snap-type:y proximity}}
-body{margin:0 auto;max-width:1920px;position:relative;overflow-x:clip;background:var(--bg);color:var(--ink);font:16px/1.65 "jf-jinxuan-fresh2.2","jf金萱鮮摘","jf-jinxuan","jf金萱",Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0 auto;max-width:1920px;position:relative;background:var(--bg);color:var(--ink);font:16px/1.65 "jf-jinxuan-fresh2.2","jf金萱鮮摘","jf-jinxuan","jf金萱",Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-weight:600;line-height:1.1;text-wrap:balance}
 button,input{font-family:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
@@ -1034,6 +1035,33 @@ const label=()=>{const d=R.dataset.theme==='dark';b.dataset.cur=d?'light':'dark'
 const set=t=>{R.classList.add('thx');R.dataset.theme=t;label();dispatchEvent(new Event('themechange'));setTimeout(()=>R.classList.remove('thx'),500)};
 b.addEventListener('click',()=>{const t=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}set(t)});
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('theme')}catch(_){}if(!s)set(e.matches?'light':'dark')})}catch(e){}
+})();
+</script>
+
+<script>
+// one screen at a time, but gliding: on desktop the wheel / keys ease the page to the next or previous snap point
+(()=>{const R=document.documentElement;
+const fine=matchMedia('(hover:hover) and (pointer:fine)'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+const on=()=>fine.matches&&!rm.matches&&innerWidth>=900;
+const blocked=()=>document.querySelector('.cv.open,.lb.open,.lb[style*="flex"]');
+const setMode=()=>R.classList.toggle('gl',on());setMode();addEventListener('resize',setMode);
+function points(){const y=scrollY,P=[];
+  document.querySelectorAll('.op,.about,.xpS,.bhS,.snapm').forEach(e=>{if(e.offsetParent===null&&!e.classList.contains('snapm'))return;P.push(Math.round(e.getBoundingClientRect().top+y))});
+  const ft=document.querySelector('footer.ft');if(ft)P.push(Math.round(ft.getBoundingClientRect().bottom+y-innerHeight));
+  const max=R.scrollHeight-innerHeight;return [...new Set(P.map(v=>Math.max(0,Math.min(max,v))))].sort((a,b)=>a-b)}
+let anim=0,lock=0,acc=0;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function glide(to){cancelAnimationFrame(anim);const from=scrollY,d=to-from;if(Math.abs(d)<2)return;
+  const dur=Math.min(1500,750+Math.abs(d)/innerHeight*260),t0=performance.now();
+  const step=now=>{const k=Math.min(1,(now-t0)/dur);scrollTo(0,from+d*ease(k));if(k<1)anim=requestAnimationFrame(step);else{anim=0;lock=performance.now()+160}};anim=requestAnimationFrame(step)}
+function go(dir){const y=scrollY,P=points();const t=dir>0?P.find(v=>v>y+4):[...P].reverse().find(v=>v<y-4);if(t!=null)glide(t)}
+const inner=el=>el.closest&&el.closest('.cvm,.cvinfo,.brs,.gstrip,textarea,select,.lb');
+addEventListener('wheel',e=>{if(!on()||e.ctrlKey||blocked()||inner(e.target))return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  e.preventDefault();const now=performance.now();if(anim||now<lock){lock=Math.max(lock,now+120);acc=0;return}
+  acc+=e.deltaY;if(Math.abs(acc)<24)return;const d=Math.sign(acc);acc=0;go(d)},{passive:false});
+addEventListener('keydown',e=>{if(!on()||blocked()||e.altKey||e.metaKey||e.ctrlKey)return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
+  const k=e.key,d=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:k==='Home'?-9:k==='End'?9:0;
+  if(!d)return;e.preventDefault();if(anim)return;if(d===-9)return glide(0);if(d===9)return glide(R.scrollHeight-innerHeight);go(d)});
 })();
 </script>
 </body>
