@@ -262,8 +262,6 @@ input{cursor:text}
 .ct{list-style:none;margin:22px 0 0;padding:0;}
 .ct li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;font-size:15px}
 .ct span{width:4.5em;color:var(--mute);font-size:14px}.ct a{color:var(--acc);text-decoration:none;overflow-wrap:anywhere}.ct a:hover{text-decoration:underline}
-.ftmask{position:fixed;left:var(--gx);right:var(--gx);top:0;height:0;z-index:40;pointer-events:none;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
-body.ft-on .ftmask{opacity:1;visibility:visible;transition:opacity .5s}
 #about,#exp,#showcase{transition:opacity .5s}body.ft-on :is(#about,#exp,#showcase){opacity:0}
 footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,calc(5*var(--vw)),96px) 28px;border-top:1px solid rgba(var(--nrgb),.08)}
 .ft .wm{margin:0;font-weight:400;line-height:1;white-space:nowrap;color:var(--neon)}.ft .wm .a{font-family:"Pinyon Script",cursive;font-size:clamp(40px,calc(4.4*var(--vw)),68px)}.ft .wm .b{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,calc(3.2*var(--vw)),50px);margin-left:.2em}
@@ -321,7 +319,6 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,calc(5
 <style>
 .ppPen{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:none;will-change:transform}
 </style>
-<div class="ftmask" id="ftmask" aria-hidden="true"></div>
 <footer class="ft" id="contact">
   <div class="fwrap">
     <div class="fL">
@@ -908,13 +905,7 @@ document.querySelectorAll('.cmail').forEach(b=>b.addEventListener('click',async(
   b.dataset.tip=ok?'已複製 Email':'請手動複製';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('ok'),1600)}));
 document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
-{const ft=document.getElementById('contact'),mk=document.getElementById('ftmask');let near=false,tk=false;const fit=()=>{tk=false;mk.style.height=Math.max(0,ft.getBoundingClientRect().top)+'px'};
- new IntersectionObserver(es=>document.body.classList.toggle('ft-on',es[0].isIntersecting),{threshold:.3}).observe(ft);
- new IntersectionObserver(es=>{near=es[0].isIntersecting;if(near)fit()}).observe(ft);
- addEventListener('scroll',()=>{if(near&&!tk){tk=true;requestAnimationFrame(fit)}},{passive:true});addEventListener('resize',fit);fit();
- // keep the mask height in step every frame while the footer is in view, so it can never be left at a stale height
- const poll=()=>{if(near){fit();requestAnimationFrame(poll)}else pl=0};let pl=0;
- new IntersectionObserver(es=>{if(es[0].isIntersecting&&!pl){pl=1;requestAnimationFrame(poll)}}).observe(ft);}
+
 
 // footer phone: drag to rotate the 3D phone; the links on its screen still work
 (()=>{const ph=document.getElementById('phB');if(!ph)return;let rx=6,ry=-20,vx=0,vy=0,down=null,drag=false,raf=0,last=0;
@@ -1130,5 +1121,6 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){hide();cle
 poke();
 })();
 </script>
+<script>new IntersectionObserver(es=>document.body.classList.toggle('ft-on',es[0].isIntersecting),{threshold:.3}).observe(document.getElementById('contact'));</script>
 </body>
 </html>
