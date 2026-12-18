@@ -507,6 +507,15 @@ footer.ft{scroll-snap-align:end;padding:clamp(64px,10vh,120px) clamp(24px,calc(5
 :root[data-theme=dark] .thm .moon,:root:not([data-theme=dark]) .thm .sun{opacity:0;transform:scale(.6) rotate(-40deg)}
 html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45s,fill .45s!important}
 @media(max-width:600px){.thm{top:14px;right:14px;width:40px;height:40px}}
+
+/* idle screen: the logo bounces DVD-style on the accent colour and changes colour on every wall hit */
+.ss{position:fixed;inset:0;z-index:300;background:var(--neon);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;cursor:none}
+.ss.on{opacity:1;visibility:visible;transition:opacity .6s}
+.ssL{position:absolute;left:0;top:0;margin:0;font-weight:400;line-height:1;white-space:nowrap;color:#000;will-change:transform;transition:color .25s;transform-style:preserve-3d}
+.ssL .scr{font-family:"Pinyon Script",cursive;font-size:clamp(64px,9vw,150px)}
+.ssL .ser{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(48px,6.6vw,112px);letter-spacing:.02em;margin-left:.18em}
+.ssL .ch{display:inline-block;white-space:pre}
+.ssL .ch.rnd{font-family:"Cormorant Garamond",Georgia,serif;font-size:.62em;opacity:.55}
 /* ---------- responsive: phones and tablets ---------- */
 .gwT{display:none}
 .about.flat .abR{position:relative;width:100%;height:auto;display:flex;flex-direction:column;align-items:center;padding:0 0 8px}
@@ -1062,6 +1071,32 @@ addEventListener('wheel',e=>{if(!on()||e.ctrlKey||blocked()||inner(e.target))ret
 addEventListener('keydown',e=>{if(!on()||blocked()||e.altKey||e.metaKey||e.ctrlKey)return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
   const k=e.key,d=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:k==='Home'?-9:k==='End'?9:0;
   if(!d)return;e.preventDefault();if(anim)return;if(d===-9)return glide(0);if(d===9)return glide(R.scrollHeight-innerHeight);go(d)});
+})();
+</script>
+<div class="ss" id="ss" aria-hidden="true"><p class="ssL" id="ssL"></p></div>
+<script>
+// idle screen: after 30 s without input the logo (still morphing) bounces like a DVD screensaver; any input closes it
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+const ss=document.getElementById('ss'),L=document.getElementById('ssL'),src=document.getElementById('opT'),R=document.documentElement,IDLE=30000;
+let timer=0,raf=0,x=0,y=0,vx=0,vy=0,last=0,on=false;
+function color(){const light=R.dataset.theme==='light',bh=light?228:105;let h;do{h=Math.random()*360}while(Math.abs(((h-bh+540)%360)-180)<45);
+  const l=light?62+Math.random()*26:14+Math.random()*30;return `hsl(${h.toFixed(0)} ${(70+Math.random()*30).toFixed(0)}% ${l.toFixed(0)}%)`}
+function frame(now){const dt=Math.min(50,now-(last||now))/1000;last=now;
+  if(src){L.innerHTML=src.innerHTML}
+  const W=innerWidth,H=innerHeight,w=L.offsetWidth,h=L.offsetHeight;let hit=false;
+  x+=vx*dt;y+=vy*dt;
+  if(x<=0){x=0;vx=Math.abs(vx);hit=true}else if(x+w>=W){x=Math.max(0,W-w);vx=-Math.abs(vx);hit=true}
+  if(y<=0){y=0;vy=Math.abs(vy);hit=true}else if(y+h>=H){y=Math.max(0,H-h);vy=-Math.abs(vy);hit=true}
+  if(hit)L.style.color=color();
+  L.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;raf=requestAnimationFrame(frame)}
+function show(){if(on||document.hidden)return;on=true;L.innerHTML=src?src.innerHTML:'Jerry L. Design';L.style.color=color();
+  const W=innerWidth,H=innerHeight;x=Math.random()*Math.max(1,W-L.offsetWidth);y=Math.random()*Math.max(1,H-L.offsetHeight);
+  const sp=Math.max(120,Math.min(W,H)*.2);vx=sp*(Math.random()<.5?-1:1);vy=sp*.8*(Math.random()<.5?-1:1);last=0;ss.classList.add('on');raf=requestAnimationFrame(frame)}
+function hide(){if(!on)return;on=false;ss.classList.remove('on');setTimeout(()=>{if(!on)cancelAnimationFrame(raf)},650)}
+function poke(){hide();clearTimeout(timer);timer=setTimeout(show,IDLE)}
+['mousemove','mousedown','wheel','keydown','touchstart','scroll'].forEach(ev=>addEventListener(ev,poke,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hide();clearTimeout(timer)}else poke()});
+poke();
 })();
 </script>
 </body>
