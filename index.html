@@ -82,7 +82,7 @@ input{cursor:text}
 .op .hint{position:absolute;bottom:28px;left:0;right:0;font:400 13px/1 "Cormorant Garamond",serif;letter-spacing:.3em;color:var(--neon);opacity:0;transition:opacity 1s}
 .op .hint.on{opacity:1}.op .hint i{display:block;width:1px;height:34px;margin:12px auto 0;background:linear-gradient(var(--neon),transparent);animation:dr 1.8s ease-in-out infinite}
 @keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.hold{position:relative;height:400vh;height:400svh}
+.hold{position:relative;height:100vh;height:100svh}
 .snapm{position:absolute;left:0;width:1px;height:100vh;height:100svh;scroll-snap-align:start;pointer-events:none}
 .holdS{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;padding:28px clamp(12px,calc(2.5*var(--vw)),40px) clamp(12px,calc(2*var(--vw)),28px);display:flex;flex-direction:column}
 .arw{align-items:center}.arw button{transition:opacity .5s,background .2s,border-color .2s}.arw.lock button{opacity:.2;pointer-events:none}
@@ -188,7 +188,7 @@ input{cursor:text}
   <h2 class="bhT">Behance<br>Portfolio</h2>
 </section>
 <section class="hold" id="showcase" aria-roledescription="carousel" aria-label="UI 作品輪播">
-  <i class="snapm" style="top:0"></i><i class="snapm" style="top:100svh"></i><i class="snapm" style="top:200svh"></i><i class="snapm" style="top:300svh"></i>
+  <i class="snapm" style="top:0"></i>
   <div class="holdS"><div class="dial">
     <div class="ring" id="ring"><div class="disc" id="disc"></div></div>
     <div class="info">
@@ -787,7 +787,7 @@ function info(){const p=L[cur];txt.classList.add('fade');setTimeout(()=>{txt.inn
 const vis=L.map(()=>0);txt.style.opacity=0;
 function reveal(i){if(vis[i]>=1)return;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/700);vis[i]=Math.max(vis[i],1-Math.pow(1-k,3));draw();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(i===0)txt.style.opacity=''}
 new IntersectionObserver(es=>{if(es[0].isIntersecting)reveal(0)},{threshold:.45}).observe(document.getElementById('ring'));
-let intro=true;const arw=document.querySelector('.arw');
+let intro=false;const arw=document.querySelector('.arw');
 function go(d){rot+=d*STEP;cur=((cur+d)%N+N)%N;reveal(cur);animate();info()}
 function introStep(){if(!intro)return;const r=$('#showcase').getBoundingClientRect();const idx=Math.max(0,Math.min(N-1,Math.round(-r.top/innerHeight)));
   for(let k=0;k<=idx;k++)reveal(k);if(idx!==cur)go(idx-cur);if(idx===N-1){intro=false}}
