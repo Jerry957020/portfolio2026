@@ -770,12 +770,12 @@ new IntersectionObserver(es=>{secOn=es[0].isIntersecting;draw()}).observe(docume
 function size(){const W=ring.clientWidth,H=ring.clientHeight,wide=innerWidth>=900;
   if(wide){const w=Math.min(W*.43,H*.86/1.25)/1.5,h=w*1.25;
     // tall work box on the right (about 43% wide, 86% high), centred at 71.5% of the width, as in the Figma layout
-    G={W,H,w,h,cx:W*.715,Rx:Math.min(W*.24,560),Rz:1,cy:H*.47+h*.75,dy:0}}
+    G={wide:true,W,H,w,h,cx:W*.715,Rx:Math.min(W*.24,560),Rz:1,cy:H*.47+h*.75,dy:0}}
   else{const w=1.3*Math.max(170,Math.min(640,W*.34,H*.6));G={W,H,w,h:w*.8,cx:W/2,Rx:W<600?W*.34:Math.min(W*.43,980),Rz:1,cy:H*.86,dy:Math.min(H*.18,120)}}
   disc.style.setProperty('--w',G.w+'px');disc.style.setProperty('--h',G.h+'px');disc.style.setProperty('--cy',G.cy+'px');
   disc.style.setProperty('--dw',G.Rx*2.25+'px');disc.style.setProperty('--dh',G.dy*2.6+'px');draw()}
 function draw(){its.forEach((e,i)=>{const d=((i*STEP-shown)%360+540)%360-180,u=d/STEP,t=Math.max(0,1-Math.abs(u));
-  const X=G.cx+u*G.w*.45,Y=G.cy+G.dy*.35,sc=1.5*e._k*(.94+.06*t),o=Math.pow(t,1.6)*vis[i];
+  const sc=1.5*e._k*(.94+.06*t),X=G.cx+u*G.w*.45,Y=(G.wide?G.H*.48:G.cy+G.dy*.35-G.h*.75)+G.h*sc/2,o=Math.pow(t,1.6)*vis[i];
   e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${sc.toFixed(4)})`;e.style.zIndex=Math.round(t*100);
   e.style.opacity=o.toFixed(3);e.style.visibility=o<.02?'hidden':'visible';e.style.setProperty('--dim',0);
   e.setAttribute('aria-hidden',i!==cur);const m=e._imac;if(m&&m._anim){i===cur&&secOn?m._anim.play():m._anim.pause()}})}
@@ -1082,16 +1082,20 @@ function points(){const y=scrollY,P=[];
   document.querySelectorAll('.op,.about,.xpS,.bhS,.snapm').forEach(e=>{if(e.offsetParent===null&&!e.classList.contains('snapm'))return;P.push(Math.round(e.getBoundingClientRect().top+y))});
   const ft=document.querySelector('footer.ft');if(ft)P.push(Math.round(ft.getBoundingClientRect().bottom+y-innerHeight));
   const max=R.scrollHeight-innerHeight;return [...new Set(P.map(v=>Math.max(0,Math.min(max,v))))].sort((a,b)=>a-b)}
-let anim=0,lock=0,acc=0;
+let anim=0,lock=0,acc=0,queued=0;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function glide(to){cancelAnimationFrame(anim);const from=scrollY,d=to-from;if(Math.abs(d)<2)return;
   const dur=Math.min(1500,750+Math.abs(d)/innerHeight*260),t0=performance.now();
-  const step=now=>{const k=Math.min(1,(now-t0)/dur);scrollTo(0,from+d*ease(k));if(k<1)anim=requestAnimationFrame(step);else{anim=0;lock=performance.now()+160}};anim=requestAnimationFrame(step)}
+  const step=now=>{const k=Math.min(1,(now-t0)/dur);scrollTo(0,from+d*ease(k));if(k<1)anim=requestAnimationFrame(step);else{anim=0;if(queued){const q=queued;queued=0;go(q)}else lock=performance.now()+160}};anim=requestAnimationFrame(step)}
 function go(dir){const y=scrollY,P=points();const t=dir>0?P.find(v=>v>y+4):[...P].reverse().find(v=>v<y-4);if(t!=null)glide(t)}
 const inner=el=>el.closest&&el.closest('.cvm,.cvinfo,.brs,.gstrip,textarea,select,.lb');
 addEventListener('wheel',e=>{if(!on()||e.ctrlKey||blocked()||inner(e.target))return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-  e.preventDefault();const now=performance.now();if(anim||now<lock){lock=Math.max(lock,now+120);acc=0;return}
-  acc+=e.deltaY;if(Math.abs(acc)<24)return;const d=Math.sign(acc);acc=0;go(d)},{passive:false});
+  e.preventDefault();const now=performance.now();
+  // normalise line/page deltas (Firefox) and tell a mouse-wheel notch from trackpad momentum
+  const dy=e.deltaMode===1?e.deltaY*33:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY,notch=e.deltaMode!==0||(Math.abs(dy)>=100&&Number.isInteger(dy));
+  if(anim){if(notch)queued=Math.sign(dy);return}
+  if(now<lock){if(!notch){lock=Math.max(lock,now+120);acc=0;return}lock=0}
+  acc+=dy;if(Math.abs(acc)<24)return;const d=Math.sign(acc);acc=0;go(d)},{passive:false});
 addEventListener('keydown',e=>{if(!on()||blocked()||e.altKey||e.metaKey||e.ctrlKey)return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;
   const k=e.key,d=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:k==='Home'?-9:k==='End'?9:0;
   if(!d)return;e.preventDefault();if(anim)return;if(d===-9)return glide(0);if(d===9)return glide(R.scrollHeight-innerHeight);go(d)});
