@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script>try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>合作需求表單｜Jerry L. Design</title>
@@ -9,7 +10,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="合作需求表單｜Jerry L. Design"><meta property="og:image" content="https://jerry957020.github.io/portfolio2026/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -19,12 +20,15 @@
    PICTURE: the wordmark and the form itself
    COLOUR and TYPE: black, beige ink, warm grey; jf Jinxuan / Inter, Pinyon Script + Cormorant for the wordmark
    LAYOUT: left intro column, right form column; stacks on narrow screens */
-:root{color-scheme:dark;--neon:#39ff14;--ink:#e8f3e4;--mute:#86977f;--line:rgba(57,255,20,.18);--soft:rgba(57,255,20,.06)}
+:root{color-scheme:dark;--neon:#39ff14;--nrgb:57,255,20;--on:#000;--bg:#000;--card:#0d0d0d;--ink:#e8f3e4;--mute:#86977f;--line:rgba(57,255,20,.18);--soft:rgba(57,255,20,.06);--err:#f0a37a}
+:root[data-theme=light]{color-scheme:light;--neon:#1f4bff;--nrgb:31,75,255;--on:#fff;--bg:#f4f5f2;--card:#ffffff;--ink:#111317;--mute:#5f6672;--line:rgba(31,75,255,.22);--soft:rgba(31,75,255,.05);--err:#c2410c}
 *{box-sizing:border-box;min-width:0}
 html,*{scrollbar-width:none}html::-webkit-scrollbar,*::-webkit-scrollbar{display:none}
-body{margin:0;background:#000;color:var(--ink);font:16px/1.65 "jf-jinxuan-fresh2.2","jf金萱鮮摘","jf-jinxuan","jf金萱",Inter,"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "jf-jinxuan-fresh2.2","jf金萱鮮摘","jf-jinxuan","jf金萱",Inter,"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%283.5%203.5%29%20rotate%28-45%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%200%20L7%2013%20L5.2%2017%20L-5.2%2017%20L-7%2013%20Z%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M0%201.5%20V9%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2210.6%22%20r%3D%221.7%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Crect%20x%3D%22-5.2%22%20y%3D%2218.2%22%20width%3D%2210.4%22%20height%3D%224.6%22%20rx%3D%221%22%20fill%3D%22%23111%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 3 3,auto}
+:root[data-theme=light] html,:root[data-theme=light] body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%283.5%203.5%29%20rotate%28-45%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%200%20L7%2013%20L5.2%2017%20L-5.2%2017%20L-7%2013%20Z%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M0%201.5%20V9%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2210.6%22%20r%3D%221.7%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Crect%20x%3D%22-5.2%22%20y%3D%2218.2%22%20width%3D%2210.4%22%20height%3D%224.6%22%20rx%3D%221%22%20fill%3D%22%23111%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 3 3,auto}
 a,button,label,select,[role=button]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%283.5%203.5%29%20rotate%28-45%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%200%20L7%2013%20L5.2%2017%20L-5.2%2017%20L-7%2013%20Z%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M0%201.5%20V9%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2210.6%22%20r%3D%221.7%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Crect%20x%3D%22-5.2%22%20y%3D%2218.2%22%20width%3D%2210.4%22%20height%3D%224.6%22%20rx%3D%221%22%20fill%3D%22%23111%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") 3 3,pointer!important}
+:root[data-theme=light] a,:root[data-theme=light] button,:root[data-theme=light] label,:root[data-theme=light] select,:root[data-theme=light] [role=button]{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22translate%283.5%203.5%29%20rotate%28-45%29%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%200%20L7%2013%20L5.2%2017%20L-5.2%2017%20L-7%2013%20Z%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M0%201.5%20V9%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2210.6%22%20r%3D%221.7%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%3Crect%20x%3D%22-5.2%22%20y%3D%2218.2%22%20width%3D%2210.4%22%20height%3D%224.6%22%20rx%3D%221%22%20fill%3D%22%23111%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23111%22%20stroke-width%3D%223.2%22%2F%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%229%22%20r%3D%223%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") 3 3,pointer!important}
 input,textarea{cursor:text}
 button,input,textarea,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -32,10 +36,15 @@ button,input,textarea,select{font:inherit;color:inherit}
 </head>
 <body>
 <style>
+.tbr{display:flex;align-items:center;gap:18px}
+.thm{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--neon);transition:transform .3s,border-color .3s}
+.thm:hover{border-color:var(--neon);transform:rotate(-15deg)}.thm svg{grid-area:1/1;transition:opacity .3s,transform .4s}
+:root[data-theme=dark] .thm .moon,:root:not([data-theme=dark]) .thm .sun{opacity:0;transform:scale(.6) rotate(-40deg)}
+html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45s!important}
 .tb{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,64px)}
 .tb a{color:var(--mute);text-decoration:none;font-size:14px}.tb a:hover{color:var(--ink)}
 .wm{font-weight:400;line-height:1;white-space:nowrap;margin:0;color:var(--neon)}.wm .a{font-family:"Pinyon Script",cursive;font-size:32px}.wm .b{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;margin-left:.2em}
-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(32px,6vw,120px);max-width:1440px;margin:0 auto;padding:clamp(24px,6vh,72px) clamp(20px,5vw,80px) 96px}
+main{max-width:1120px;margin:0 auto;padding:clamp(16px,5vh,56px) clamp(20px,5vw,80px) 96px}
 .intro{position:sticky;top:32px;align-self:start}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1.02;margin:0 0 20px;text-wrap:balance}
 h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -44,39 +53,40 @@ h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);
 .steps li{display:flex;gap:12px;align-items:baseline}.steps b{color:var(--ink);font-weight:500;min-width:4.5em}
 @media(max-width:860px){main{grid-template-columns:1fr}.intro{position:static}}
 </style>
-<header class="tb"><a href="index.html" class="wm" aria-label="回到作品集"><span class="a">Jerry L.</span><span class="b">Design</span></a><a href="index.html">← 回到作品集</a></header>
+<header class="tb"><a href="index.html" class="wm" aria-label="回到作品集"><span class="a">Jerry L.</span><span class="b">Design</span></a><span class="tbr"><a href="index.html">← 回到作品集</a><button class="thm" id="thm" type="button" aria-label="切換深色／明亮模式"><svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></span></header>
 <main>
-  <section class="intro">
-    <h1 class="sr">合作需求表單</h1>
-    <p>填寫下面的需求表單，送出時會幫你整理成一封信，寄到 goodboyjerry11@gmail.com。我會在 2～3 個工作天內回覆。</p>
-    <ul class="steps"><li><b>01 填寫</b>專案類型、預算、時程與需求</li><li><b>02 寄出</b>用 Gmail 或你的郵件程式寄出整理好的信</li><li><b>03 回覆</b>我會回信確認細節與報價</li></ul>
-  </section>
+  <h1 class="sr">合作需求表單</h1>
 
 <style>
-form{display:grid;gap:28px}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
-legend,.lb{font-size:14px;color:var(--mute);margin-bottom:10px;padding:0}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;align-items:start}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px;min-width:0}
+.full,fieldset,.act{grid-column:1/-1}
+legend,.lb{display:block;font-size:14px;line-height:20px;height:20px;color:var(--mute);margin:0 0 10px;padding:0}
+fieldset legend{margin:0}
 .req{color:var(--neon);margin-left:4px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:600px){.row{grid-template-columns:1fr}}
-.fld{display:grid;gap:8px}
-.fld input,.fld textarea,.fld select{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px;outline:none;transition:border-color .2s,background .2s}
-.fld select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
-.fld select option{background:#111;color:var(--ink)}
-.fld textarea{min-height:150px;resize:vertical;line-height:1.6}
-.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--neon);background:rgba(57,255,20,.09)}
-.err{font-size:13px;color:#f0a37a}
+.row{display:contents}
+.fld{position:relative;display:flex;flex-direction:column;min-width:0}
+.fld input,.fld textarea,.fld select{width:100%;height:52px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:0 16px;font-size:16px;outline:none;transition:border-color .2s,background .2s}
+.fld select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 17px) 23px;background-size:5px 5px;background-repeat:no-repeat;padding-right:44px}
+.fld select option{background:var(--card);color:var(--ink)}
+.fld textarea{height:auto;min-height:170px;padding:14px 16px;resize:vertical;line-height:1.6}
+.fld input::placeholder,.fld textarea::placeholder{color:color-mix(in srgb,var(--mute) 75%,transparent)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--neon);background:rgba(var(--nrgb),.09)}
+.err{position:absolute;left:0;top:100%;margin-top:6px;font-size:12.5px;line-height:1.2;color:var(--err)}
+fieldset{position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;pointer-events:none}
-.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:15px;transition:background .2s,color .2s,border-color .2s}
+.chips span{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:15px;transition:background .2s,color .2s,border-color .2s}
 .chips label:hover span{border-color:var(--neon)}
-.chips input:checked+span{background:var(--neon);color:#000;border-color:var(--neon)}
+.chips input:checked+span{background:var(--neon);color:var(--on);border-color:var(--neon)}
 .chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
-.cnt{font-size:12px;color:var(--mute);text-align:right}
-.act{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.btn{min-height:50px;padding:0 26px;border-radius:99px;border:1px solid var(--neon);background:var(--neon);color:#000;font-size:16px;font-weight:500;transition:transform .2s}
+.cnt{position:absolute;right:0;top:100%;margin-top:6px;font-size:12px;color:var(--mute)}
+.act{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px;padding-top:28px;border-top:1px solid var(--line)}
+.btn{min-height:50px;padding:0 26px;border-radius:99px;border:1px solid var(--neon);background:var(--neon);color:var(--on);font-size:16px;font-weight:500;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--neon);border-color:var(--line)}
 .note{font-size:13px;color:var(--mute)}
+@media(max-width:640px){form{grid-template-columns:1fr;gap:26px}}
 </style>
   <form id="f" novalidate>
     <div class="row">
@@ -94,16 +104,16 @@ legend,.lb{font-size:14px;color:var(--mute);margin-bottom:10px;padding:0}
       <div class="fld"><label class="lb" for="time">希望完成時間</label><select id="time" name="time"><option value="">請選擇</option><option>1 個月內</option><option>1～3 個月</option><option>3 個月以上</option><option>還不確定</option></select></div>
       <div class="fld"><label class="lb" for="src">從哪裡知道我</label><select id="src" name="src"><option value="">請選擇</option><option>Behance</option><option>Facebook</option><option>朋友介紹</option><option>其他</option></select></div>
     </div>
-    <div class="fld"><label class="lb" for="msg">需求說明<span class="req">*</span></label><textarea id="msg" name="msg" maxlength="1500" placeholder="例如：想改版公司官網首頁，需要手機版，希望有一些動態效果…" required></textarea><div class="cnt"><span id="mc">0</span> / 1500</div><span class="err" id="e-msg"></span></div>
-    <div class="fld"><label class="lb" for="ref">參考網站或檔案連結</label><input id="ref" name="ref" type="url" placeholder="https://"></div>
+    <div class="fld full"><label class="lb" for="msg">需求說明<span class="req">*</span></label><textarea id="msg" name="msg" maxlength="1500" placeholder="例如：想改版公司官網首頁，需要手機版，希望有一些動態效果…" required></textarea><div class="cnt"><span id="mc">0</span> / 1500</div><span class="err" id="e-msg"></span></div>
+    <div class="fld full"><label class="lb" for="ref">參考網站或檔案連結</label><input id="ref" name="ref" type="url" placeholder="https://"></div>
     <div class="act"><button class="btn" type="submit">整理並送出</button><button class="btn ghost" type="reset" id="clr">清空</button><span class="note" id="saved"></span></div>
   </form>
 </main>
 
 <style>
-.dlg{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.78);padding:20px;backdrop-filter:blur(6px)}
+.dlg{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bg) 80%,transparent);padding:20px;backdrop-filter:blur(6px)}
 .dlg.open{display:flex}
-.card{width:min(640px,100%);max-height:90vh;overflow:auto;background:#0d0d0d;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,36px)}
+.card{width:min(640px,100%);max-height:90vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,36px)}
 .card h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:34px;margin:0 0 6px}
 .card p{color:var(--mute);margin:0 0 16px;font-size:14px}
 .card pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;font-family:inherit;font-size:14px;line-height:1.7;margin:0 0 20px;max-height:40vh;overflow:auto}
@@ -146,6 +156,11 @@ const close=()=>$('#dlg').classList.remove('open');$('#cl').onclick=close;
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`收件人：${TO}\n\n`+last);$('#cp').textContent='已複製'}catch(e){$('#cp').textContent='請手動選取複製'}setTimeout(()=>$('#cp').textContent='複製內容',1600)});
 }
+</script>
+<script>
+(()=>{const b=document.getElementById('thm'),R=document.documentElement;
+b.addEventListener('click',()=>{const t=R.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',t)}catch(e){}R.classList.add('thx');R.dataset.theme=t;setTimeout(()=>R.classList.remove('thx'),500)});
+try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{let s=null;try{s=localStorage.getItem('theme')}catch(_){}if(!s)R.dataset.theme=e.matches?'light':'dark'})}catch(e){}})();
 </script>
 </body>
 </html>
