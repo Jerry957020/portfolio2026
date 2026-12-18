@@ -758,7 +758,7 @@ const IDS=['thsr','irent','upstudy','szm'];
 const L=IDS.map(id=>P.find(p=>p.id===id)).filter(Boolean),N=L.length,STEP=360/N;
 const ring=$('#ring'),disc=$('#disc'),txt=$('#dTxt');let cur=0,rot=0,shown=0,G={};
 disc.innerHTML=L.map((p,i)=>`<div class="it${p.fit&&!p.imac?' fit':''}" data-i="${i}" role="group" aria-label="${p.t}"><i></i>${p.imac?imacHTML(p.imac):`<img src="${p.cover}" alt="${p.t}">`}</div>`).join('');mountImac(disc);
-const its=[...disc.querySelectorAll('.it')];its.forEach(e=>e._imac=e.querySelector('.imac'));let secOn=false;
+const its=[...disc.querySelectorAll('.it')];its.forEach(e=>{e._imac=e.querySelector('.imac');e._k=e._imac?.8:1.2});let secOn=false;
 new IntersectionObserver(es=>{secOn=es[0].isIntersecting;draw()}).observe(document.getElementById('showcase'));
 function size(){const W=ring.clientWidth,H=ring.clientHeight,wide=innerWidth>=900;
   if(wide){const w=Math.min(W*.43,H*.86/1.25)/1.5,h=w*1.25;
@@ -768,7 +768,7 @@ function size(){const W=ring.clientWidth,H=ring.clientHeight,wide=innerWidth>=90
   disc.style.setProperty('--w',G.w+'px');disc.style.setProperty('--h',G.h+'px');disc.style.setProperty('--cy',G.cy+'px');
   disc.style.setProperty('--dw',G.Rx*2.25+'px');disc.style.setProperty('--dh',G.dy*2.6+'px');draw()}
 function draw(){its.forEach((e,i)=>{const d=((i*STEP-shown)%360+540)%360-180,u=d/STEP,t=Math.max(0,1-Math.abs(u));
-  const X=G.cx+u*G.w*.45,Y=G.cy+G.dy*.35,sc=1.5*(.94+.06*t),o=Math.pow(t,1.6)*vis[i];
+  const X=G.cx+u*G.w*.45,Y=G.cy+G.dy*.35,sc=1.5*e._k*(.94+.06*t),o=Math.pow(t,1.6)*vis[i];
   e.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${sc.toFixed(4)})`;e.style.zIndex=Math.round(t*100);
   e.style.opacity=o.toFixed(3);e.style.visibility=o<.02?'hidden':'visible';e.style.setProperty('--dim',0);
   e.setAttribute('aria-hidden',i!==cur);const m=e._imac;if(m&&m._anim){i===cur&&secOn?m._anim.play():m._anim.pause()}})}
