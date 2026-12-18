@@ -911,7 +911,10 @@ document.getElementById('toTop').addEventListener('click',()=>scrollTo({top:0,be
 {const ft=document.getElementById('contact'),mk=document.getElementById('ftmask');let near=false,tk=false;const fit=()=>{tk=false;mk.style.height=Math.max(0,ft.getBoundingClientRect().top)+'px'};
  new IntersectionObserver(es=>document.body.classList.toggle('ft-on',es[0].isIntersecting),{threshold:.3}).observe(ft);
  new IntersectionObserver(es=>{near=es[0].isIntersecting;if(near)fit()}).observe(ft);
- addEventListener('scroll',()=>{if(near&&!tk){tk=true;requestAnimationFrame(fit)}},{passive:true});addEventListener('resize',fit);fit();}
+ addEventListener('scroll',()=>{if(near&&!tk){tk=true;requestAnimationFrame(fit)}},{passive:true});addEventListener('resize',fit);fit();
+ // keep the mask height in step every frame while the footer is in view, so it can never be left at a stale height
+ const poll=()=>{if(near){fit();requestAnimationFrame(poll)}else pl=0};let pl=0;
+ new IntersectionObserver(es=>{if(es[0].isIntersecting&&!pl){pl=1;requestAnimationFrame(poll)}}).observe(ft);}
 
 // footer phone: drag to rotate the 3D phone; the links on its screen still work
 (()=>{const ph=document.getElementById('phB');if(!ph)return;let rx=6,ry=-20,vx=0,vy=0,down=null,drag=false,raf=0,last=0;
