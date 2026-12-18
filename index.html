@@ -99,7 +99,7 @@ input{cursor:text}
 .info .txt{transition:opacity .3s}.info .txt.fade{opacity:0}
 .info h2{font-size:clamp(20px,calc(2.2*var(--vw)),26px);letter-spacing:-.01em;margin:4px 0 2px}
 .info .en{color:var(--mute);font-size:13px;margin:0 0 8px}
-.info p.s{margin:0;max-width:60ch;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.info .ps{display:flex;flex-direction:column;gap:12px}.info p.s{margin:0;max-width:60ch;font-size:14px;line-height:1.6;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .info .go{margin-top:22px;align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:40px;padding:0 22px;border-radius:99px;background:var(--neon);color:var(--on);font:500 17px/1 Inter,system-ui,sans-serif;transition:transform .25s,box-shadow .25s}
 .info .go span{font-size:1.15em;transition:transform .25s}.info .go:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(var(--nrgb),.7)}.info .go:hover span{transform:translate(2px,-2px)}
 /* arrows: neon squares with the arrow cut out, at the far left/right edges, vertically centred */
@@ -109,17 +109,20 @@ input{cursor:text}
 #dPrev{left:40px;--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12H5M11 5.5 4.5 12l6.5 6.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E")}#dNext{right:40px;--a:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 5.5l6.5 6.5-6.5 6.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E")}
 .arw button:hover{transform:scale(1.07)}
 @media(max-width:640px){.info{grid-template-columns:1fr}}
-@media(max-width:899px){.arw button{top:auto;bottom:var(--ab,46px);width:44px;height:44px;margin-top:0}#dPrev{left:auto;right:70px}#dNext{right:16px}.info .txt{min-height:230px;display:flex;flex-direction:column}}
+@media(max-width:899px){.info .ps p.s+p.s{display:none}.arw button{top:auto;bottom:var(--ab,46px);width:44px;height:44px;margin-top:0}#dPrev{left:auto;right:70px}#dNext{right:16px}.info .txt{min-height:230px;display:flex;flex-direction:column}}
 /* desktop: showcase on the centre-right, description on the centre-left */
 @media(min-width:900px){
  .dial{padding:0}
  .dial .ring{position:absolute;inset:0;min-height:0}
- .dial .info{position:absolute;z-index:200;left:max(132px,calc(11*var(--vw)));top:20%;height:58%;width:min(calc(30*var(--vw)),460px);display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0;margin:0;pointer-events:none}
+ .dial .info{position:absolute;z-index:200;left:max(132px,calc(11*var(--vw)));top:24%;height:54.5%;width:min(calc(30*var(--vw)),460px);display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:0;margin:0;pointer-events:none}
  .dial .info>*{pointer-events:auto}
  .dial .info h2{font-size:clamp(24px,calc(2.4*var(--vw)),34px)}
  .dial .info p.s{max-width:none}
  .dial .info .txt{height:100%;display:flex;flex-direction:column;align-items:flex-start}
  .dial .info .go{margin-top:auto}
+ .dial .info .en{font-size:clamp(14px,calc(1.15*var(--vw)),17px);margin:6px 0 0}
+ .dial .info .ps{display:flex;flex-direction:column;gap:clamp(24px,5vh,46px);margin-top:clamp(36px,9vh,90px)}
+ .dial .it img{object-position:center}
 }
 </style>
 <button class="thm" id="thm" type="button" aria-label="切換深色／明亮模式"><svg class="sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
@@ -578,21 +581,21 @@ const P=[
  sum:['個人名片設計，以簡化的人物頭像作為識別，搭配深藍色與手寫簽名，讓名片親切又好記。','以本人的髮型與圓框眼鏡為靈感，繪製出簡化的頭像插畫作為個人識別；正面搭配專業領域的資訊區塊，背面則以深藍底色與手寫簽名收尾。讓名片在專業之餘，也留下親切、好記的第一印象。'],
  blocks:[{t:'gallery',h:'作品',sub:'點圖片放大',items:[['img/gw/full-chen-card.webp','陳裕仁 個人名片']]}]},
 {id:'thsr',t:'高鐵 T-Express 改版',en:'THSR T-Express · UI／UX Redesign',k:'App',cover:'img/mock-thsr.webp',tags:['App','概念改版','購票流程'],
- sum:['台灣高鐵 T-Express 承載大量商務與旅遊流量，但現有介面在資訊層級與操作流暢度上，難以滿足使用者對「直覺」與「效率」的需求。','本專案透過介面重塑降低使用者的認知負擔，並針對高頻次商務旅客優化購票路徑。'],
+ sum:['台灣高鐵 T-Express 每天承載大量商務與旅遊旅客，但原本的介面資訊層級不清楚，訂票、取票與查詢功能混在一起，使用者常需要來回切換頁面才能完成購票，難以滿足對「直覺」與「效率」的期待。','這次改版重新整理資訊架構，新增入口介面，讓使用者一打開 App 就能直接選擇要做的事；同時以漸層與卡片式設計重塑回數票等票券的視覺，縮短高頻次商務旅客的購票路徑，降低每一次操作的認知負擔。'],
  pers:[{n:'Jerry',r:'業務經理｜30',tr:'高效率、專業、靈活應變、上班族',g:['快速、準確地查詢及購票','能夠即時調整行程','下載電子票券證明','記住訂位習慣、儲存常用班次','累積會員點數、享受商務專屬折扣'],p:[['行程變更的高摩擦力','改票流程層級過多、缺乏彈性，對行程多變的商務人士造成困擾。'],['會員價值感低落','點數資訊與權益藏得太深，無法激勵使用者累積忠誠度。'],['資訊視覺化不足','缺乏清楚的行程異動通知與即時狀態回饋。']]}],
  notes:[['UI','應用近年流行的漸層趨勢，提升 App 整體美感。'],['Design','優化回數票等票券的視覺，比原本的軟體更貼近 App 整體設計，使用起來更方便。'],['UX','原本的購票流程紊亂，新增入口介面（第 3 張）引導使用者快速進入，不必多花時間消化資訊。']],
  blocks:[{t:'phones',h:'完成稿',sub:'點左側清單或用 ← → 切換畫面',items:[['img/thsr-1.webp','我的車票','今日乘車券與回數票券'],['img/thsr-2.webp','今日乘車票券','單張票券詳細資訊'],['img/thsr-3.webp','線上訂位入口','新增：一般訂位、信用卡優惠、當日自由座、英文模式'],['img/thsr-4.webp','一般訂位','起訖站、日期時間、車廂、人數、座位偏好']]},
          {t:'zoom',h:'購票流程圖',sub:'包含修改票券、優惠券、付款三條支線。可以放大後拖曳檢視',src:'img/thsr-flow.webp'}],},
 {id:'irent',t:'iRent 團體方案與優惠兌換',en:'iRent · UI／UX Redesign',k:'App',cover:'img/mock-irent.webp',tags:['App','新功能設計','會員系統'],
- sum:['iRent 是台灣常用的租車 App，功能已相當完整。我們在原本的商業模式上，另外建立一套優惠兌換系統，希望提升用戶使用率、再用意願與黏著度。','針對企業與團體出遊用戶，我們發現「費用分攤」與「用車頻率」呈正相關：使用者希望透過共享帳戶或團體方案降低單次使用成本，這成為本次功能開發的核心切入點。'],
+ sum:['iRent 是台灣常用的共享汽機車 App，租車功能已相當完整。我們在不改變原本商業模式的前提下，加入一套優惠兌換系統，讓用戶在每次用車後累積回饋，提升使用率、再次使用的意願與品牌黏著度。','研究過程中我們發現，企業與團體出遊用戶的「費用分攤」需求與「用車頻率」高度相關，因此設計了共享帳戶與團體方案：成員可以一起付費、查看各自的分攤明細，降低單次使用成本，也讓團體成為更穩定的長期客群。'],
  pers:[{n:'Kevin',r:'醫療業務｜33',g:['需至全縣市出差','車款有時放不下器材','停車時間寶貴','期望和同事分攤訂閱費']},{n:'雅婷',r:'金融行銷專員｜27',g:['需至全縣市出差','車款有時放不下器材','停車時間寶貴','期望和同事分攤訂閱費']},{n:'Kevin',r:'大學生｜21',g:['需至全縣市出差','車款有時放不下器材','停車時間寶貴','期望和同事分攤訂閱費']}],
  notes:[['UI','延續 iRent 整體視覺，打造清新乾淨的兌換與會員介面；另開全頁式廣告，確保資訊傳達出去。'],['Design','引入全新的優惠兌換內容，連動里程累計系統，登入就能看到目前的累積進度。'],['UX','以乾淨整齊的介面搭配廣告引導，快速帶使用者進入優惠兌換介面，提高使用率。']],
  blocks:[{t:'phones',h:'完成稿',sub:'點左側清單或用 ← → 切換畫面',items:[['img/irent-1.webp','訂閱管理','團體方案成員列表'],['img/irent-2.webp','團體方案廣告','全頁式介紹「一起租，更輕鬆」'],['img/irent-3.webp','地圖頁彈窗','開越多，省越多'],['img/irent-4.webp','優惠管理','累積時數與兌換列表']]}],},
 {id:'upstudy',t:'UP-STUDY 留學網站',en:'UP-STUDY · Website',k:'Web',imac:'img/upstudy-uk.webp',cover:'img/upstudy-uk.webp',fit:'cover',tags:['Web','國家頁版型','資訊架構'],
- sum:['上學院留學中心的國家留學頁。英國頁與澳洲頁共用同一套頁首、頁尾、綠色配色與元件，內容依國家抽換。','英國頁：名校列表、為什麼選擇英國、預約諮詢、申請五步驟、熱門城市資訊卡、台英學制對照表。澳洲頁：學制概覽、各級教育介紹、成績評分對照表、學位課程、申請六步驟。'],
+ sum:['為上學院留學中心設計的國家留學頁。英國頁與澳洲頁共用同一套頁首、頁尾、綠色配色與元件系統，只依國家抽換內容，讓網站在新增其他國家時也能快速延伸，並維持一致的品牌印象。','內容依照學生做決定的順序安排：英國頁從名校列表、為什麼選擇英國，到申請五步驟、熱門城市資訊卡與台英學制對照；澳洲頁則整理學制概覽、成績評分對照、學位課程與申請六步驟，搭配預約諮詢入口，讓瀏覽自然導向諮詢。'],
  blocks:[{t:'browser',h:'整頁瀏覽',sub:'在框內捲動看完整頁面，上方切換國家',items:[['img/upstudy-uk.webp','英國留學'],['img/upstudy-au.webp','澳洲留學']]}],},
 {id:'szm',t:'黠可創意行銷官網',en:'SHOCKiDEA · Website UI',k:'Web',imac:'img/szm-full.webp',cover:'img/mock-szm.webp',tags:['Web','品牌官網'],
- sum:['為黠可創意行銷打造活潑、鮮明的形象。相較以往的網站，希望更生動地呈現服務內容，讓顧客感受整合行銷的魅力與多樣性。'],
+ sum:['為黠可創意行銷 SHOCKiDEA 打造活潑、鮮明的品牌官網。相較過去偏向資訊陳列的網站，這次希望更生動地呈現服務內容，讓第一次造訪的客戶就能感受到整合行銷的魅力與多樣性。','設計上以高彩度的品牌色與大面積的圖像建立記憶點，搭配捲動時的動態效果，把品牌策略、社群經營、影音與活動等服務拆成清楚的區塊，讓客戶能快速找到需要的項目，並從案例延伸到聯絡與合作。'],
  notes:[['UI','活潑光鮮的插畫與手寫字，呈現更生動的服務內容。'],['UX','選單、分頁入口與表單一氣呵成，顧客不用花費心力就能找到想看的內容。']],
  blocks:[{t:'browser',h:'頁面',sub:'在框內捲動，上方切換頁面',items:[['img/szm-full.webp','首頁'],['img/szm-contact.webp','合作客戶・線上諮詢']]}],},
 {id:'visual',t:'視覺設計精選',en:'Visual Design',k:'視覺',cover:'img/p-samlee.webp',tags:['海報','名片','印刷品'],
@@ -758,9 +761,9 @@ disc.innerHTML=L.map((p,i)=>`<div class="it${p.fit&&!p.imac?' fit':''}" data-i="
 const its=[...disc.querySelectorAll('.it')];its.forEach(e=>e._imac=e.querySelector('.imac'));let secOn=false;
 new IntersectionObserver(es=>{secOn=es[0].isIntersecting;draw()}).observe(document.getElementById('showcase'));
 function size(){const W=ring.clientWidth,H=ring.clientHeight,wide=innerWidth>=900;
-  if(wide){const w=Math.max(170,Math.min(1.3*Math.min(640,W*.34,H*.6),W*.34,H*.7)),h=w*.8,dy=Math.min(H*.12,90);
-    // front item (scaled 1.5) sits vertically centred; the ring is centred at 63% of the width
-    G={W,H,w,h,cx:W*.66,Rx:Math.min(W*.24,560),Rz:1,cy:H/2+h*.75-dy*.35,dy}}
+  if(wide){const w=Math.min(W*.43,H*.86/1.25)/1.5,h=w*1.25;
+    // tall work box on the right (about 43% wide, 86% high), centred at 71.5% of the width, as in the Figma layout
+    G={W,H,w,h,cx:W*.715,Rx:Math.min(W*.24,560),Rz:1,cy:H*.47+h*.75,dy:0}}
   else{const w=1.3*Math.max(170,Math.min(640,W*.34,H*.6));G={W,H,w,h:w*.8,cx:W/2,Rx:W<600?W*.34:Math.min(W*.43,980),Rz:1,cy:H*.86,dy:Math.min(H*.18,120)}}
   disc.style.setProperty('--w',G.w+'px');disc.style.setProperty('--h',G.h+'px');disc.style.setProperty('--cy',G.cy+'px');
   disc.style.setProperty('--dw',G.Rx*2.25+'px');disc.style.setProperty('--dh',G.dy*2.6+'px');draw()}
@@ -773,7 +776,7 @@ let raf=0,from=0,t0=0;const DUR=950,ease=t=>1-Math.pow(1-t,3);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animate(){if(reduce){shown=rot;draw();return}cancelAnimationFrame(raf);from=shown;t0=performance.now();
   const f=now=>{const t=Math.min(1,(now-t0)/DUR);shown=from+(rot-from)*ease(t);draw();if(t<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
-function info(){const p=L[cur];txt.classList.add('fade');setTimeout(()=>{txt.innerHTML=`<h2>${p.t}</h2><p class="en">${p.en}</p><p class="s">${p.sum[0]}</p><button class="go" data-id="${p.id}" data-cur="UI/UX">View <span aria-hidden="true">↗</span></button>`;txt.classList.remove('fade')},220)}
+function info(){const p=L[cur];txt.classList.add('fade');setTimeout(()=>{txt.innerHTML=`<h2>${p.t}</h2><p class="en">${p.en.split('·').pop().trim()}</p><div class="ps">${p.sum.map(x=>`<p class="s">${x}</p>`).join('')}</div><button class="go" data-id="${p.id}" data-cur="UI/UX">View <span aria-hidden="true">↗</span></button>`;txt.classList.remove('fade')},220)}
 const vis=L.map(()=>0);txt.style.opacity=0;
 function reveal(i){if(vis[i]>=1)return;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/700);vis[i]=Math.max(vis[i],1-Math.pow(1-k,3));draw();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(i===0)txt.style.opacity=''}
 new IntersectionObserver(es=>{if(es[0].isIntersecting)reveal(0)},{threshold:.45}).observe(document.getElementById('ring'));
@@ -985,6 +988,7 @@ const UI=['thsr','irent','upstudy','szm'];
 function label(t){if(!t||!t.closest)return '';
   const d=t.closest('[data-cur]');if(d)return d.dataset.cur;
   if(t.closest('.book,.gstrip a'))return 'works';
+  if(t.closest('.xpS')&&!t.closest('a[href],button'))return 'Experience';
   if(t.closest('.it,.go,.ring'))return 'UI/UX';
   if(t.closest('#lb'))return t.closest('#lbX')?'close':t.closest('#lbP')?'prev':t.closest('#lbQ')?'next':'';
   if(t.closest('.gal button,.ph .stage img'))return 'zoom';
