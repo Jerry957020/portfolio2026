@@ -1092,6 +1092,8 @@ const blocked=()=>document.querySelector('.cv.open,.lb.open,.lb[style*="flex"]')
 const setMode=()=>R.classList.toggle('gl',on());setMode();addEventListener('resize',setMode);
 function points(){const y=scrollY,P=[];
   document.querySelectorAll('.op,.about,.xpS,.bhS,.snapm').forEach(e=>{if(e.offsetParent===null&&!e.classList.contains('snapm'))return;P.push(Math.round(e.getBoundingClientRect().top+y))});
+  // experience timeline: one stop per entry, so each wheel step places the next item instead of gliding past the whole section
+  const ex=document.querySelector('.xpS');if(ex&&!ex.classList.contains('flat')&&ex.offsetParent!==null){const top=ex.getBoundingClientRect().top+y,span=ex.offsetHeight-innerHeight,n=ex.querySelectorAll('.tl>li').length;for(let j=0;j<n;j++)P.push(Math.round(top+span*(j+1)*.9/n))}
   const ft=document.querySelector('footer.ft');if(ft)P.push(Math.round(ft.getBoundingClientRect().bottom+y-innerHeight));
   const max=R.scrollHeight-innerHeight;return [...new Set(P.map(v=>Math.max(0,Math.min(max,v))))].sort((a,b)=>a-b)}
 let anim=0,lock=0,acc=0,queued=0;
