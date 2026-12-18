@@ -525,6 +525,16 @@ html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45
 .ctb .pb:active{transform:translateY(0) scale(.95);box-shadow:0 3px 8px -4px rgba(var(--nrgb),.8);transition-duration:.08s}
 .ctb .pb span{transition:transform .25s}.ctb .pb:hover span{transform:translate(2px,-2px)}
 .ctb .cmail::after{top:-34px}
+
+/* case page variant (福睿揚): title in the upper middle of the rail, details at the bottom; Behance project embedded on the right */
+.cv.split .cvinfo{flex:1;display:flex;flex-direction:column;min-height:0}
+.cv.split .cva{justify-content:flex-start}
+.cv.split .cvinfo .sp2{flex:2}.cv.split .cvinfo .sp1{flex:1}
+.cv.split .cvinfo .en{margin:0 0 18px}
+.cv.split .cvinfo .d{border-top:0;padding-top:0}
+.blk.emb{padding:0;background:var(--bg)}
+.blk.emb iframe{display:block;width:100%;height:100%;border:0}
+@media(max-width:899px){.cv.split .cvinfo .sp2,.cv.split .cvinfo .sp1{flex:none;height:18px}.blk.emb{height:70vh;height:70svh}}
 /* ---------- responsive: phones and tablets ---------- */
 .gwT{display:none}
 .about.flat .abR{position:relative;width:100%;height:auto;display:flex;flex-direction:column;align-items:center;padding:0 0 8px}
@@ -580,9 +590,9 @@ const P=[
 {id:'g-outfit-studio',g:'gw',t:'OUTFIT STUDIO 五月活動',en:'OUTFIT STUDIO · Poster',k:'平面',cover:'img/gw/full-outfit-studio.webp',tags:['海報', '服飾品牌', '字體設計'],
  sum:['同一檔期的另一款海報，改以大面積的變形字體作為主角，讓品牌名稱更搶眼、更有街頭感。','與「浪漫五月」同一檔期，這一款改走大膽路線：把品牌名稱做成具有流動感的變形字體，佔滿畫面視覺中心，再以紅白配色強化記憶點，適合張貼在社群與街頭，吸引年輕族群的目光。'],
  blocks:[{t:'gallery',h:'作品',sub:'點圖片放大',items:[['img/gw/full-outfit-studio.webp','OUTFIT STUDIO 五月活動']]}]},
-{id:'g-fry',g:'gw',t:'福睿揚企業社 名片設計',en:'F.R.Y Engineering · Business Card',k:'平面',cover:'img/gw/full-fry-holder.webp',tags:['名片', '品牌識別', '企業'],
+{id:'g-fry',g:'gw',rail:'split',t:'福睿揚企業社 名片設計',en:'F.R.Y Engineering · Business Card',k:'平面',cover:'img/gw/full-fry-holder.webp',tags:['名片', '品牌識別', '企業'],
  sum:['為福睿揚企業社設計的名片，延續品牌標誌的藍色與俐落線條，呈現工程公司專業、穩重的形象。','名片從品牌標誌出發，延伸出藍色與細線構成的版面系統；正面清楚列出聯絡資訊與服務項目，背面只留標誌，簡潔有力。整體以工程圖般的線條感呈現專業與可靠，方便客戶在現場快速辨識。'],
- blocks:[{t:'scene',r:'2431/2576',items:[['img/gw/fry/holder.webp','名片與名片盒',24.02,8.58,25.63,19.8],['img/gw/fry/card.webp','名片背面',42.33,22.05,22.05,12.97],['img/gw/fry/badge.webp','員工識別證',68.7,21.58,31.3,20.38],['img/gw/fry/hat.webp','工作帽',6.46,32.38,31.92,19.72],['img/gw/fry/toolbox.webp','工具箱',6.25,56.29,40.77,27.45],['img/gw/fry/jacket.webp','工作服',47.88,49.15,52.12,50.85]]}]},
+ blocks:[{t:'embed',src:'https://www.behance.net/embed/project/254136931?ilo0=1',title:'Behance：福睿揚企業社'}]},
 {id:'g-chen',g:'gw',t:'陳裕仁 個人名片',en:'Yuren Chen · Business Card',k:'平面',cover:'img/gw/full-chen-card.webp',tags:['名片', '個人品牌', '插畫'],
  sum:['個人名片設計，以簡化的人物頭像作為識別，搭配深藍色與手寫簽名，讓名片親切又好記。','以本人的髮型與圓框眼鏡為靈感，繪製出簡化的頭像插畫作為個人識別；正面搭配專業領域的資訊區塊，背面則以深藍底色與手寫簽名收尾。讓名片在專業之餘，也留下親切、好記的第一印象。'],
  blocks:[{t:'gallery',h:'作品',sub:'點圖片放大',items:[['img/gw/full-chen-card.webp','陳裕仁 個人名片']]}]},
@@ -616,6 +626,7 @@ function block(b,bi){
   if(b.t==='phones')return `<section class="blk" data-b="${bi}">${head}<div class="ph"><div class="stage"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></div><div><ol>${b.items.map((it,i)=>`<li><button data-i="${i}" aria-current="${i===0}"><img src="${it[0]}" alt=""><span>${it[1]}<small>${it[2]||''}</small></span></button></li>`).join('')}</ol></div></div></section>`;
   if(b.t==='browser')return `<section class="blk" data-b="${bi}">${head}<div class="br"><div class="brt"><i></i><i></i><i></i><div class="tabs">${b.items.map((it,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${it[1]}</button>`).join('')}</div><span class="pct">0%</span></div><div class="brp"><i></i></div><div class="brs" tabindex="0" aria-label="頁面捲動區"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></div></div></section>`;
   if(b.t==='zoom')return `<section class="blk zm" data-b="${bi}">${head}<div class="zc"><button data-z="-1" aria-label="縮小">−</button><button data-z="1" aria-label="放大">＋</button><button data-z="0">重設</button><span>100%</span></div><div class="zv"><img src="${b.src}" alt="${b.h}"></div></section>`;
+  if(b.t==='embed')return `<section class="blk cvx emb" data-b="${bi}"><iframe src="${b.src}" title="${b.title}" allowfullscreen loading="lazy" frameborder="0" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>`;
   if(b.t==='scene')return `<section class="blk cvx scn" data-b="${bi}"><div class="scnB" style="aspect-ratio:${b.r}">${b.items.map((it,i)=>`<button data-i="${i}" data-cur="zoom" aria-label="放大：${it[1]}" style="left:${it[2]}%;top:${it[3]}%;width:${it[4]}%;height:${it[5]}%;--d:${i*90}ms"><img src="${it[0]}" alt="${it[1]}" draggable="false"></button>`).join('')}</div></section>`;
   if(b.t==='gallery'&&b.items.length===1)return `<section class="blk cvx" data-b="${bi}"><div class="gal"><button data-i="0" aria-label="放大：${b.items[0][1]}" data-cur="zoom"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></button></div></section>`;
   if(b.t==='gallery')return `<section class="blk" data-b="${bi}">${head}<div class="gal">${b.items.map((it,i)=>`<button data-i="${i}" aria-label="放大：${it[1]}"><img src="${it[0]}" alt="${it[1]}" loading="lazy"></button>`).join('')}</div></section>`;
@@ -625,7 +636,10 @@ function openCase(id){
   const p=P.find(x=>x.id===id);if(!p){closeCase();return}const L=P.filter(x=>(x.g||'')===(p.g||''));
   if(!cvId)lastFocus=document.activeElement;cvId=id;
   const i=L.indexOf(p);
-  $('#cvInfo').innerHTML=`<h2 id="cvTitle">${p.t}</h2><p class="en">${p.en}</p><div class="d">${p.sum.map(x=>`<p>${x}</p>`).join('')}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
+  $('#cvInfo').innerHTML=p.rail==='split'
+    ?`<i class="sp2"></i><h2 id="cvTitle">${p.t.replace(' ','<br>')}</h2><i class="sp1"></i><div class="rest"><p class="en">${p.en.replace(' · ','<br>')}</p><div class="d">${p.sum.map(x=>`<p>${x}</p>`).join('')}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`
+    :`<h2 id="cvTitle">${p.t}</h2><p class="en">${p.en}</p><div class="d">${p.sum.map(x=>`<p>${x}</p>`).join('')}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
+  $('#cv').classList.toggle('split',p.rail==='split');
   $('#cvPrev').onclick=()=>location.hash=L[(i-1+L.length)%L.length].id;
   $('#cvNext').onclick=()=>location.hash=L[(i+1)%L.length].id;
   const gw=p.g==='gw';let h=gw?'':`<div class="cvh">${p.imac?`<figure class="hero">${imacHTML(p.imac)}</figure>`:p.cover?`<figure class="hero${p.fit?' fit':''}"><img src="${p.cover}" alt="${p.t}"></figure>`:''}</div>`;
