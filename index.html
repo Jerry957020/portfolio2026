@@ -147,11 +147,11 @@ input{cursor:text}
     <div class="ab2r">
       <div class="rv"><p class="eyb">About me</p><h2 class="hi">Hi, I'm <em>Jerry</em>.</h2><p class="roleL">我是 <span id="role">UI／UX 設計師</span><i class="caret"></i></p></div>
       <div class="rv"><p class="intro">24 歲，宜蘭人，現居中和。專注平面設計、視覺傳達與介面設計，也做動畫與動態網頁。合作對象包含政府機關、學校單位與業界公司。</p>
-      <ul class="ct">
-        <li><span>Email</span><button class="cmail" type="button" title="點一下複製">goodboyjerry11@gmail.com</button></li>
-        <li><span>Behance</span><a href="https://www.behance.net/gallery/253958175/Portfolio-JerryL" target="_blank" rel="noopener">Portfolio-JerryL ↗</a></li>
-        <li><span>合作</span><a href="form.html">填寫需求表單 →</a></li>
-      </ul></div>
+      <div class="ctb">
+        <button class="cmail pb" type="button" title="goodboyjerry11@gmail.com（點一下複製）" aria-label="複製 Email：goodboyjerry11@gmail.com">Email</button>
+        <a class="pb" href="https://www.behance.net/gallery/253958175/Portfolio-JerryL" target="_blank" rel="noopener">Behance <span aria-hidden="true">↗</span></a>
+        <a class="pb" href="form.html">填寫需求表單 <span aria-hidden="true">→</span></a>
+      </div></div>
     </div>
    </div>
   </div>
@@ -519,6 +519,13 @@ html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45
 .ssL .ser{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(48px,6.6vw,112px);letter-spacing:.02em;margin-left:.18em}
 .ssL .ch{display:inline-block;white-space:pre}
 .ssL .ch.rnd{font-family:"Cormorant Garamond",Georgia,serif;font-size:.62em;opacity:.55}
+
+/* about: three accent pill buttons (Email copies the address, Behance, request form) */
+.ctb{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ctb .pb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--neon);color:var(--on);font:500 15px/1 Inter,"Noto Sans TC",system-ui,sans-serif;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.ctb .pb:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(var(--nrgb),.7);color:var(--on);text-decoration:none}
+.ctb .pb span{transition:transform .25s}.ctb .pb:hover span{transform:translate(2px,-2px)}
+.ctb .cmail::after{top:-34px}
 /* ---------- responsive: phones and tablets ---------- */
 .gwT{display:none}
 .about.flat .abR{position:relative;width:100%;height:auto;display:flex;flex-direction:column;align-items:center;padding:0 0 8px}
@@ -829,7 +836,20 @@ const bEnd=e=>{if(!bDrag||e.pointerId!==bDrag.id)return;const d=bDrag;bDrag=null
 bkMoved=Date.now()}};
 var bkMoved=0;
 // 3D hit-testing is unreliable, so a click opens the work on the half of the spread that was clicked
-book.addEventListener('click',e=>{if(!e.detail)return;e.preventDefault();if(Date.now()-bkMoved<300)return;const r=book.getBoundingClientRect(),right=e.clientX>=r.left+r.width/2;let best=-1,bc=.35;leaves.forEach((l,k)=>{const c=Math.cos(finA(k)*Math.PI/180)*(right?1:-1);if(c>bc){bc=c;best=k}});if(best>=0)location.hash=WK[best].h.slice(1)});
+// click → the panel actually under the pointer: project every panel through the same 3D transforms the browser uses, nearest one wins
+function hitPanel(cx,cy){const br=book.getBoundingClientRect(),w=book.offsetWidth,h=book.offsetHeight,cs=getComputedStyle(gfx),pw=parseFloat(cs.getPropertyValue('--pw'))||300,ph=parseFloat(cs.getPropertyValue('--ph'))||400,P=pw*7;
+  const persp=new DOMMatrix().translate(w/2,h*.3).multiply(new DOMMatrix([1,0,0,0,0,1,0,0,0,0,1,-1/P,0,0,0,1])).translate(-w/2,-h*.3);
+  const bt=getComputedStyle(bkT).transform,MB=new DOMMatrix().translate(w/2,h/2).multiply(bt&&bt!=='none'?new DOMMatrix(bt):new DOMMatrix()).translate(-w/2,-h/2);
+  // the box is centred by translate(-50%,-50%): its untransformed top-left sits at br.left/top (2D only)
+  let best=-1,bz=-Infinity;const S=10;
+  leaves.forEach((l,k)=>{if(l.style.visibility==='hidden')return;const lt=getComputedStyle(l).transform,ML=new DOMMatrix().translate(w/2,0).translate(0,ph/2).multiply(lt&&lt!=='none'?new DOMMatrix(lt):new DOMMatrix()).translate(0,-ph/2);
+    const M=MB.multiply(ML),MP=persp.multiply(M);
+    const sp=(x,y)=>{const q=MP.transformPoint(new DOMPoint(x,y,0,1));return [br.left+q.x/q.w,br.top+q.y/q.w]},dz=(x,y)=>M.transformPoint(new DOMPoint(x,y,0,1)).z;
+    for(let i=0;i<S;i++){const x0=pw*i/S,x1=pw*(i+1)/S,a=sp(x0,0),b=sp(x1,0),c=sp(x1,ph),d=sp(x0,ph);
+      const q=[a,b,c,d];let pos=0,neg=0;for(let j=0;j<4;j++){const [x1_,y1_]=q[j],[x2_,y2_]=q[(j+1)%4],cr=(x2_-x1_)*(cy-y1_)-(y2_-y1_)*(cx-x1_);if(cr>0)pos++;else if(cr<0)neg++}
+      if(pos&&neg)continue;const z=dz((x0+x1)/2,ph/2);if(z>bz){bz=z;best=k}}});
+  return best}
+book.addEventListener('click',e=>{if(!e.detail)return;e.preventDefault();if(Date.now()-bkMoved<300)return;const k=hitPanel(e.clientX,e.clientY);if(k>=0)location.hash=WK[k].h.slice(1)});
 addEventListener('pointerup',bEnd);addEventListener('pointercancel',bEnd);
 book.addEventListener('pointerenter',()=>{bHold=Infinity});book.addEventListener('pointerleave',()=>{bHold=performance.now()+600});
 book.addEventListener('pointermove',e=>{if(bDrag&&bDrag.moved)return;const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bkT.style.setProperty('--ry',(x*8).toFixed(2)+'deg');bkT.style.setProperty('--rx',(-y*6).toFixed(2)+'deg')});
