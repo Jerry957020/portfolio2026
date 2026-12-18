@@ -591,7 +591,7 @@ const P=[
 {id:'g-outfit-studio',g:'gw',t:'OUTFIT STUDIO 五月活動',en:'OUTFIT STUDIO · Poster',k:'平面',cover:'img/gw/full-outfit-studio.webp',tags:['海報', '服飾品牌', '字體設計'],
  sum:['同一檔期的另一款海報，改以大面積的變形字體作為主角，讓品牌名稱更搶眼、更有街頭感。','與「浪漫五月」同一檔期，這一款改走大膽路線：把品牌名稱做成具有流動感的變形字體，佔滿畫面視覺中心，再以紅白配色強化記憶點，適合張貼在社群與街頭，吸引年輕族群的目光。'],
  blocks:[{t:'gallery',h:'作品',sub:'點圖片放大',items:[['img/gw/full-outfit-studio.webp','OUTFIT STUDIO 五月活動']]}]},
-{id:'g-fry',g:'gw',rail:'split',t:'福睿揚企業社 名片設計',en:'F.R.Y Engineering · Business Card',k:'平面',cover:'img/gw/full-fry-holder.webp',tags:['名片', '品牌識別', '企業'],
+{id:'g-fry',g:'gw',t:'福睿揚企業社 名片設計',en:'F.R.Y Engineering · Business Card',k:'平面',cover:'img/gw/full-fry-holder.webp',tags:['名片', '品牌識別', '企業'],
  sum:['為福睿揚企業社設計的名片，延續品牌標誌的藍色與俐落線條，呈現工程公司專業、穩重的形象。','名片從品牌標誌出發，延伸出藍色與細線構成的版面系統；正面清楚列出聯絡資訊與服務項目，背面只留標誌，簡潔有力。整體以工程圖般的線條感呈現專業與可靠，方便客戶在現場快速辨識。'],
  blocks:[{t:'stack',items:[['img/gw/fry/01-intro.webp','專案介紹與名片'],['img/gw/fry/02-logo.webp','標誌'],['img/gw/fry/03-concept.webp','設計概念'],['img/gw/fry/04-sketch.webp','提案草圖與最終定案'],['img/gw/fry/05-guide.webp','標準字、指定字體與色彩'],['img/gw/fry/06-application.webp','使用情境']]}]},
 {id:'g-chen',g:'gw',t:'陳裕仁 個人名片',en:'Yuren Chen · Business Card',k:'平面',cover:'img/gw/full-chen-card.webp',tags:['名片', '個人品牌', '插畫'],
@@ -637,10 +637,10 @@ function openCase(id){
   const p=P.find(x=>x.id===id);if(!p){closeCase();return}const L=P.filter(x=>(x.g||'')===(p.g||''));
   if(!cvId)lastFocus=document.activeElement;cvId=id;
   const i=L.indexOf(p);
-  $('#cvInfo').innerHTML=p.rail==='split'
-    ?`<i class="sp2"></i><h2 id="cvTitle">${p.t.replace(' ','<br>')}</h2><i class="sp1"></i><div class="rest"><p class="en">${p.en.replace(' · ','<br>')}</p><div class="d">${p.sum.map(x=>`<p>${x}</p>`).join('')}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`
+  $('#cvInfo').innerHTML=p.g==='gw'
+    ?`<i class="sp2"></i><h2 id="cvTitle">${p.t.replace(/ (?=[^ ]*$)/,'<br>')}</h2><i class="sp1"></i><div class="rest"><p class="en">${p.en.replace(' · ','<br>')}</p><div class="d">${p.sum.map(x=>`<p>${x}</p>`).join('')}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div>`
     :`<h2 id="cvTitle">${p.t}</h2><p class="en">${p.en}</p><div class="d">${p.sum.map(x=>`<p>${x}</p>`).join('')}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`;
-  $('#cv').classList.toggle('split',p.rail==='split');
+  $('#cv').classList.toggle('split',p.g==='gw');
   $('#cvPrev').onclick=()=>location.hash=L[(i-1+L.length)%L.length].id;
   $('#cvNext').onclick=()=>location.hash=L[(i+1)%L.length].id;
   const gw=p.g==='gw';let h=gw?'':`<div class="cvh">${p.imac?`<figure class="hero">${imacHTML(p.imac)}</figure>`:p.cover?`<figure class="hero${p.fit?' fit':''}"><img src="${p.cover}" alt="${p.t}"></figure>`:''}</div>`;
