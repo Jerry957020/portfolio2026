@@ -532,9 +532,10 @@ html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45
 .cv.split .cvinfo .sp2{flex:2}.cv.split .cvinfo .sp1{flex:1}
 .cv.split .cvinfo .en{margin:0 0 18px}
 .cv.split .cvinfo .d{border-top:0;padding-top:0}
-.blk.emb{padding:0;background:var(--bg)}
-.blk.emb iframe{display:block;width:100%;height:100%;border:0}
-@media(max-width:899px){.cv.split .cvinfo .sp2,.cv.split .cvinfo .sp1{flex:none;height:18px}.blk.emb{height:70vh;height:70svh}}
+.blk.stk{margin:0;padding:0}
+.blk.stk button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.blk.stk img{display:block;width:100%;height:auto}
+@media(max-width:899px){.cv.split .cvinfo .sp2,.cv.split .cvinfo .sp1{flex:none;height:18px}}
 /* ---------- responsive: phones and tablets ---------- */
 .gwT{display:none}
 .about.flat .abR{position:relative;width:100%;height:auto;display:flex;flex-direction:column;align-items:center;padding:0 0 8px}
@@ -592,7 +593,7 @@ const P=[
  blocks:[{t:'gallery',h:'作品',sub:'點圖片放大',items:[['img/gw/full-outfit-studio.webp','OUTFIT STUDIO 五月活動']]}]},
 {id:'g-fry',g:'gw',rail:'split',t:'福睿揚企業社 名片設計',en:'F.R.Y Engineering · Business Card',k:'平面',cover:'img/gw/full-fry-holder.webp',tags:['名片', '品牌識別', '企業'],
  sum:['為福睿揚企業社設計的名片，延續品牌標誌的藍色與俐落線條，呈現工程公司專業、穩重的形象。','名片從品牌標誌出發，延伸出藍色與細線構成的版面系統；正面清楚列出聯絡資訊與服務項目，背面只留標誌，簡潔有力。整體以工程圖般的線條感呈現專業與可靠，方便客戶在現場快速辨識。'],
- blocks:[{t:'embed',src:'https://www.behance.net/embed/project/254136931?ilo0=1',title:'Behance：福睿揚企業社'}]},
+ blocks:[{t:'stack',items:[['img/gw/fry/01-intro.webp','專案介紹與名片'],['img/gw/fry/02-logo.webp','標誌'],['img/gw/fry/03-concept.webp','設計概念'],['img/gw/fry/04-sketch.webp','提案草圖與最終定案'],['img/gw/fry/05-guide.webp','標準字、指定字體與色彩'],['img/gw/fry/06-application.webp','使用情境']]}]},
 {id:'g-chen',g:'gw',t:'陳裕仁 個人名片',en:'Yuren Chen · Business Card',k:'平面',cover:'img/gw/full-chen-card.webp',tags:['名片', '個人品牌', '插畫'],
  sum:['個人名片設計，以簡化的人物頭像作為識別，搭配深藍色與手寫簽名，讓名片親切又好記。','以本人的髮型與圓框眼鏡為靈感，繪製出簡化的頭像插畫作為個人識別；正面搭配專業領域的資訊區塊，背面則以深藍底色與手寫簽名收尾。讓名片在專業之餘，也留下親切、好記的第一印象。'],
  blocks:[{t:'gallery',h:'作品',sub:'點圖片放大',items:[['img/gw/full-chen-card.webp','陳裕仁 個人名片']]}]},
@@ -626,7 +627,7 @@ function block(b,bi){
   if(b.t==='phones')return `<section class="blk" data-b="${bi}">${head}<div class="ph"><div class="stage"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></div><div><ol>${b.items.map((it,i)=>`<li><button data-i="${i}" aria-current="${i===0}"><img src="${it[0]}" alt=""><span>${it[1]}<small>${it[2]||''}</small></span></button></li>`).join('')}</ol></div></div></section>`;
   if(b.t==='browser')return `<section class="blk" data-b="${bi}">${head}<div class="br"><div class="brt"><i></i><i></i><i></i><div class="tabs">${b.items.map((it,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${it[1]}</button>`).join('')}</div><span class="pct">0%</span></div><div class="brp"><i></i></div><div class="brs" tabindex="0" aria-label="頁面捲動區"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></div></div></section>`;
   if(b.t==='zoom')return `<section class="blk zm" data-b="${bi}">${head}<div class="zc"><button data-z="-1" aria-label="縮小">−</button><button data-z="1" aria-label="放大">＋</button><button data-z="0">重設</button><span>100%</span></div><div class="zv"><img src="${b.src}" alt="${b.h}"></div></section>`;
-  if(b.t==='embed')return `<section class="blk cvx emb" data-b="${bi}"><iframe src="${b.src}" title="${b.title}" allowfullscreen loading="lazy" frameborder="0" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>`;
+  if(b.t==='stack')return `<section class="blk stk" data-b="${bi}">${b.items.map((it,i)=>`<button data-i="${i}" aria-label="放大：${it[1]}"><img src="${it[0]}" alt="${it[1]}" loading="lazy"></button>`).join('')}</section>`;
   if(b.t==='scene')return `<section class="blk cvx scn" data-b="${bi}"><div class="scnB" style="aspect-ratio:${b.r}">${b.items.map((it,i)=>`<button data-i="${i}" data-cur="zoom" aria-label="放大：${it[1]}" style="left:${it[2]}%;top:${it[3]}%;width:${it[4]}%;height:${it[5]}%;--d:${i*90}ms"><img src="${it[0]}" alt="${it[1]}" draggable="false"></button>`).join('')}</div></section>`;
   if(b.t==='gallery'&&b.items.length===1)return `<section class="blk cvx" data-b="${bi}"><div class="gal"><button data-i="0" aria-label="放大：${b.items[0][1]}" data-cur="zoom"><img src="${b.items[0][0]}" alt="${b.items[0][1]}"></button></div></section>`;
   if(b.t==='gallery')return `<section class="blk" data-b="${bi}">${head}<div class="gal">${b.items.map((it,i)=>`<button data-i="${i}" aria-label="放大：${it[1]}"><img src="${it[0]}" alt="${it[1]}" loading="lazy"></button>`).join('')}</div></section>`;
@@ -667,6 +668,7 @@ function wire(p){
       let drag=null;v.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop};v.style.cursor='grabbing'});
       window.addEventListener('pointermove',e=>{if(drag){v.scrollLeft=drag.l-(e.clientX-drag.x);v.scrollTop=drag.t-(e.clientY-drag.y)}});
       window.addEventListener('pointerup',()=>{drag=null;v.style.cursor='grab'});img.draggable=false}
+    if(b.t==='stack')sec.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>openLb(b.items,+x.dataset.i)));
     if(b.t==='scene')sec.querySelectorAll('.scnB button').forEach(x=>x.addEventListener('click',()=>openLb(b.items,+x.dataset.i)));
     if(b.t==='gallery')sec.querySelectorAll('.gal button').forEach(x=>x.addEventListener('click',()=>openLb(b.items,+x.dataset.i)));
   });
