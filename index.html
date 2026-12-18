@@ -519,8 +519,10 @@ html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45
 
 /* about: three accent pill buttons (Email copies the address, Behance, request form) */
 .ctb{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ctb .pb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--neon);color:var(--on);font:500 15px/1 Inter,"Noto Sans TC",system-ui,sans-serif;text-decoration:none;transition:transform .25s,box-shadow .25s}
-.ctb .pb:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(var(--nrgb),.7);color:var(--on);text-decoration:none}
+.ctb .pb{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:0;border:1.5px solid var(--neon);background:var(--pbg,transparent);color:var(--neon);font:500 15px/1 Inter,"Noto Sans TC",system-ui,sans-serif;text-decoration:none;transition:transform .2s,box-shadow .25s,background-color .2s,color .2s}
+:root[data-theme=light] .ctb .pb{--pbg:#fff}
+.ctb .pb:hover{transform:translateY(-3px);background:var(--neon);color:var(--on);box-shadow:0 10px 22px -12px rgba(var(--nrgb),.8);text-decoration:none}
+.ctb .pb:active{transform:translateY(0) scale(.95);box-shadow:0 3px 8px -4px rgba(var(--nrgb),.8);transition-duration:.08s}
 .ctb .pb span{transition:transform .25s}.ctb .pb:hover span{transform:translate(2px,-2px)}
 .ctb .cmail::after{top:-34px}
 /* ---------- responsive: phones and tablets ---------- */
